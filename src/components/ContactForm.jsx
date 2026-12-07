@@ -9,7 +9,7 @@ import { trackEvent } from '../lib/analytics'
 import { integrations } from '../config'
 import { site } from '../data/site'
 import { services } from '../data/services'
-import { productSolutions, products } from '../data/products'
+import { productSolutions } from '../data/products'
 import { enquiryOptions } from '../data/navigation'
 
 const projectSchema = {
@@ -27,13 +27,12 @@ const demoSchema = {
   company: [rules.required('Company name'), rules.maxLength(120, 'Company name')],
   email: projectSchema.email,
   phone: projectSchema.phone,
-  product: [rules.required('Product')],
   message: [rules.maxLength(2000, 'Message')],
 }
 
 const labels = {
   fullName: 'Full name', company: 'Company', email: 'Email', phone: 'Phone', industry: 'Industry',
-  service: 'Service required', product: 'Product', budget: 'Estimated budget', message: 'Details',
+  service: 'Service required', message: 'Details',
 }
 
 /**
@@ -41,16 +40,16 @@ const labels = {
  *  variant="project" — full project enquiry (Contact page)
  *  variant="demo"    — product demo request / product enquiry
  */
-export default function ContactForm({ variant = 'project', defaultService = '', defaultIndustry = '', defaultProduct = '', submitLabel }) {
+export default function ContactForm({ variant = 'project', defaultService = '', defaultIndustry = '', submitLabel }) {
   const isDemo = variant === 'demo'
   const initial = useMemo(
-    () => ({ fullName: '', company: '', email: '', phone: '', industry: defaultIndustry, service: defaultService, product: defaultProduct || (isDemo ? products[0]?.name ?? '' : ''), budget: '', message: '' }),
-    [defaultService, defaultIndustry, defaultProduct, isDemo],
+    () => ({ fullName: '', company: '', email: '', phone: '', industry: defaultIndustry, service: defaultService, message: '' }),
+    [defaultService, defaultIndustry],
   )
   const { values, field, validateAll, reset, formRef } = useForm(initial, isDemo ? demoSchema : projectSchema)
   const [status, setStatus] = useState('idle') // idle | submitting | success | error | email
 
-  const subject = isDemo ? `Demo request: ${values.product}` : `Project enquiry: ${values.service || 'General'}`
+  const subject = isDemo ? 'Demo request' : `Project enquiry: ${values.service || 'General'}`
   const plainText = leadToText(values, labels)
   const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainText)}`
 
@@ -89,13 +88,10 @@ export default function ContactForm({ variant = 'project', defaultService = '', 
         <FormField label="Email Address" required type="email" autoComplete="email" inputMode="email" placeholder="you@company.com" {...field('email')} />
         <FormField label="Phone Number" required type="tel" autoComplete="tel" inputMode="tel" placeholder="+00 0000 000 000" {...field('phone')} />
 
-        {isDemo ? (
-          <FormField label="Product" required as="select" options={products.map((p) => p.name)} className="sm:col-span-2" {...field('product')} />
-        ) : (
+        {!isDemo && (
           <>
             <FormField label="Industry" required as="select" options={enquiryOptions.industries} {...field('industry')} />
             <FormField label="Service Required" required as="select" options={[...services.map((s) => s.title), ...productSolutions.map((p) => p.name), 'Not sure yet']} {...field('service')} />
-            <FormField label="Estimated Budget" optional as="select" options={enquiryOptions.budgets} className="sm:col-span-2" {...field('budget')} />
           </>
         )}
 

@@ -22,5 +22,4 @@ export const legalNav = [
 /** Options shared by enquiry forms (kept here so a CRM can map them later). */
 export const enquiryOptions = {
   industries: ['Real Estate', 'Education & Coaching', 'Business & Enterprises', 'E-commerce & Retail', 'Startups', 'Other'],
-  budgets: ['Not sure yet', 'Under 5,000 USD', '5,000 – 15,000 USD', '15,000 – 50,000 USD', '50,000 USD +'],
 }

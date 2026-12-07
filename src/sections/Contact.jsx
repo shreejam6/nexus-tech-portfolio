@@ -9,7 +9,7 @@ import Glow from '../components/ui/Glow'
 import { LinkedInIcon, WhatsAppIcon } from '../components/icons/SocialIcons'
 import { site } from '../data/site'
 import { getService } from '../data/services'
-import { getProduct, getProductSolution } from '../data/products'
+import { getProductSolution } from '../data/products'
 import { enquiryOptions } from '../data/navigation'
 import { whatsappLink } from '../config'
 import SectionHeading from '../components/SectionHeading'
@@ -44,7 +44,6 @@ export default function Contact() {
   const serviceTitle = getService(serviceParam)?.title ?? getProductSolution(serviceParam)?.name ?? ''
   const industryParam = params.get('industry') ?? ''
   const industry = enquiryOptions.industries.includes(industryParam) ? industryParam : ''
-  const productName = getProduct(params.get('product') ?? '')?.name ?? ''
   const wantsDemo = params.get('enquiry') === 'demo'
   const [mode, setMode] = useState(wantsDemo ? 'demo' : 'project')
   const wa = whatsappLink()
@@ -86,7 +85,7 @@ export default function Contact() {
           {mode === 'project' ? (
             <ContactForm key={`p-${serviceTitle}-${industry}`} defaultService={serviceTitle} defaultIndustry={industry} submitLabel="Start Your Project" />
           ) : (
-            <ContactForm key={`d-${productName}`} variant="demo" defaultProduct={productName} />
+            <ContactForm key="demo" variant="demo" />
           )}
         </Reveal>
 

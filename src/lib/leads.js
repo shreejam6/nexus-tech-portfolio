@@ -35,8 +35,6 @@ export function toLeadPayload(formType, values) {
     details: {
       industry: values.industry || null,
       service: values.service || null,
-      product: values.product || null,
-      budget: values.budget || null,
       message: values.message?.trim(),
     },
   }
@@ -58,8 +56,6 @@ function toEmailFields(formType, values) {
     Company: p.contact.company,
     Industry: p.details.industry,
     Service: p.details.service,
-    Product: p.details.product,
-    Budget: p.details.budget,
     Message: p.details.message,
   }
   return Object.fromEntries(Object.entries(fields).filter(([, v]) => v))
