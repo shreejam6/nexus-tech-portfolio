@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Nexus Tech design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand palette */
+  --color-brand: #1556db;      /* Brand Blue — primary actions, highlights */
+  --color-brand-700: #1047b8;  /* Pressed / hover of primary */
+  --color-sky: #3983ff;        /* Electric Blue — hover, links, gradients */
+  --color-lime: #8bd64a;       /* Innovation Green — status & small accents */
+
+  /* Surfaces */
+  --color-ink: #080e1c;        /* Deep Navy — main background */
+  --color-ink-2: #0d1628;      /* Dark Surface — cards and sections */
+  --color-ink-3: #131f34;      /* Elevated Surface — modals, raised cards */
+  --color-edge: #24324a;       /* Border */
+
+  /* Text */
+  --color-mist: #f5f8ff;       /* Primary text */
+  --color-text: #f5f8ff;
+  --color-muted: #75849d;      /* Muted text */
+  --color-line: #24324a;
+
+  /* Neutral scale re-tuned to the palette (keeps every slate-* class on-brand) */
+  --color-slate-100: #f5f8ff;
+  --color-slate-200: #dbe3f1;
+  --color-slate-300: #bcc7d9;
+  --color-slate-400: #a6b3c8;  /* Secondary text */
+  --color-slate-500: #75849d;  /* Muted text */
+  --color-slate-600: #4d5b74;
+  --color-slate-700: #24324a;
+
+  /* Success / positive states use Innovation Green */
+  --color-emerald-100: #e8f7d9;
+  --color-emerald-300: #a9e276;
+  --color-emerald-400: #8bd64a;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink font-sans text-slate-300 antialiased;
+    color-scheme: dark;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: #1556db; color: #f5f8ff; }
+  :focus-visible {
+    outline: 2px solid #3983ff;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img, svg { display: block; }
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+}
+
+/* Eyebrow label used above section headings */
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Swipeable rows without a visible scrollbar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Fine engineering grid for dark surfaces */
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility mask-fade-b {
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+
+/* ------------------------------------------------------------------
+   Hero "nexus" visual animations
+   ------------------------------------------------------------------ */
+@keyframes nexus-dash { to { stroke-dashoffset: -40; } }
+@keyframes nexus-spin { to { transform: rotate(360deg); } }
+@keyframes nexus-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.nexus-flow { stroke-dasharray: 2 6; animation: nexus-dash 3s linear infinite; }
+.nexus-spin { transform-origin: 50% 50%; transform-box: fill-box; animation: nexus-spin 60s linear infinite; }
+.nexus-spin-rev { transform-origin: 50% 50%; transform-box: fill-box; animation: nexus-spin 90s linear infinite reverse; }
+.nexus-breathe { animation: nexus-breathe 5s ease-in-out infinite; }
+
+/* ------------------------------------------------------------------
+   Ambient background (BackgroundFX)
+   ------------------------------------------------------------------ */
+.fx-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  will-change: transform;
+}
+.fx-aurora-1 { top: -18%; left: -12%; width: 55vmax; height: 55vmax; background: rgb(21 86 219 / 0.14); animation: fx-drift-1 34s ease-in-out infinite alternate; }
+.fx-aurora-2 { bottom: -25%; right: -15%; width: 50vmax; height: 50vmax; background: rgb(57 131 255 / 0.09); animation: fx-drift-2 42s ease-in-out infinite alternate; }
+.fx-aurora-3 { top: 40%; left: 45%; width: 26vmax; height: 26vmax; background: rgb(139 214 74 / 0.05); animation: fx-drift-3 50s ease-in-out infinite alternate; }
+@keyframes fx-drift-1 { to { transform: translate3d(18vw, 22vh, 0) scale(1.15); } }
+@keyframes fx-drift-2 { to { transform: translate3d(-20vw, -18vh, 0) scale(0.9); } }
+@keyframes fx-drift-3 { to { transform: translate3d(-30vw, -25vh, 0) scale(1.3); } }
+
+.fx-spotlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(620px circle at var(--mx, 50%) var(--my, 50%), rgb(57 131 255 / 0.09), transparent 62%);
+}
+.fx-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgb(8 14 28 / 0.75) 100%);
+}
+
+/* ------------------------------------------------------------------
+   Precision cursor (CursorFX) — mouse / trackpad only
+   ------------------------------------------------------------------ */
+.has-fx-cursor,
+.has-fx-cursor * { cursor: none !important; }
+.has-fx-cursor :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), textarea, [contenteditable="true"]) { cursor: text !important; }
+
+.fx-cursor { position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
+.fx-cursor[data-visible] { opacity: 1; }
+.fx-cursor-dot, .fx-cursor-ring { position: fixed; top: 0; left: 0; will-change: transform; }
+.fx-cursor-dot > span {
+  display: block; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 9999px;
+  background: #f5f8ff; box-shadow: 0 0 12px 2px rgb(57 131 255 / 0.7);
+  transition: transform 0.2s var(--ease-out-expo), opacity 0.2s ease;
+}
+.fx-cursor-ring > span {
+  display: block; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 9999px;
+  border: 1px solid rgb(57 131 255 / 0.55);
+  transition: transform 0.35s var(--ease-out-expo), background-color 0.3s ease, border-color 0.3s ease, opacity 0.25s ease;
+}
+.fx-cursor[data-state="link"] .fx-cursor-ring > span { transform: scale(1.55); background-color: rgb(57 131 255 / 0.1); border-color: rgb(57 131 255 / 0.85); }
+.fx-cursor[data-state="link"] .fx-cursor-dot > span { transform: scale(0.6); }
+.fx-cursor[data-state="text"] .fx-cursor-ring > span,
+.fx-cursor[data-state="text"] .fx-cursor-dot > span { opacity: 0; transform: scale(0.4); }
+.fx-cursor[data-down] .fx-cursor-ring > span { transform: scale(0.78); background-color: rgb(57 131 255 / 0.18); }
+.fx-cursor[data-down][data-state="link"] .fx-cursor-ring > span { transform: scale(1.2); }
+
+.fx-click {
+  position: fixed; z-index: 99; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 9999px; pointer-events: none;
+  border: 1.5px solid rgb(57 131 255 / 0.9); box-shadow: 0 0 18px rgb(57 131 255 / 0.5), inset 0 0 8px rgb(139 214 74 / 0.35);
+  animation: fx-click 0.65s var(--ease-out-expo) forwards;
+}
+@keyframes fx-click { from { transform: scale(0.6); opacity: 1; } to { transform: scale(5.5); opacity: 0; } }
+
+/* ------------------------------------------------------------------
+   Buttons: press ripple + light sweep
+   ------------------------------------------------------------------ */
+.fx-ripple {
+  position: absolute; border-radius: 9999px; pointer-events: none;
+  background: rgb(245 248 255 / 0.35); transform: scale(0);
+  animation: fx-ripple 0.65s ease-out forwards;
+}
+@keyframes fx-ripple { to { transform: scale(1); opacity: 0; } }
+
+.fx-sheen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out-expo);
+}
+.fx-sheen:hover::after { transform: translateX(120%); }
+
+/* ------------------------------------------------------------------
+   Cursor-following spotlight on cards and tiles (.fx-spot)
+   ------------------------------------------------------------------ */
+.fx-spot { position: relative; isolation: isolate; }
+.fx-spot::before,
+.fx-spot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.fx-spot::before {
+  z-index: -1;
+  background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgb(57 131 255 / 0.11), transparent 70%);
+}
+.fx-spot::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgb(57 131 255 / 0.65), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.fx-spot:hover::before,
+.fx-spot:hover::after { opacity: 1; }
+
+/* Borderless tiles that light up on hover */
+@utility fx-tile {
+  margin: -1.25rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  transition: background-color 0.3s ease, transform 0.4s var(--ease-out-expo);
+}
+
+/* ------------------------------------------------------------------
+   Text + marquee
+   ------------------------------------------------------------------ */
+.fx-gradient-text {
+  background-image: linear-gradient(100deg, #3983ff 0%, #6aa6ff 30%, #8bd64a 55%, #3983ff 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-shimmer 7s ease-in-out infinite alternate;
+}
+@keyframes fx-shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+.fx-marquee { mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+.fx-marquee-track { display: flex; width: max-content; animation: fx-marquee 38s linear infinite; }
+.fx-marquee:hover .fx-marquee-track { animation-play-state: paused; }
+@keyframes fx-marquee { to { transform: translateX(-50%); } }
+
+@keyframes fx-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+.fx-ping { animation: fx-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-flow, .nexus-spin, .nexus-spin-rev, .nexus-breathe,
+  .fx-aurora, .fx-gradient-text, .fx-marquee-track, .fx-ping { animation: none; }
+  .fx-sheen::after { display: none; }
+  .nexus-pulse { display: none; }
+}

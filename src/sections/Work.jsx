@@ -1,0 +1,114 @@
+import { useCallback, useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Tilt } from '../components/fx/Motion'
+import { Info } from 'lucide-react'
+import SectionHeading from '../components/SectionHeading'
+import ProjectCard from '../components/ProjectCard'
+import Button from '../components/Button'
+import Section from '../components/ui/Section'
+import Reveal from '../components/ui/Reveal'
+import Modal from '../components/ui/Modal'
+import Glow from '../components/ui/Glow'
+import FilterChips from '../components/ui/FilterChips'
+import { ProjectTypeBadge } from '../components/ui/Badge'
+import ProjectVisual from '../components/visuals/ProjectVisual'
+import { projectCategories, projects, projectTypes } from '../data/projects'
+
+function CaseStudy({ project, onClose }) {
+  const concept = project.type === 'concept'
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center gap-2">
+        <ProjectTypeBadge type={project.type} />
+        <span className="text-sm text-slate-400">{project.category} · {project.industry}</span>
+      </div>
+      {concept && (
+        <p className="flex gap-3 rounded-lg border border-amber-300/25 bg-amber-400/[0.08] p-4 text-sm text-amber-100" role="note">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          This is a concept demonstration. It shows how Nexus Tech would approach this problem and is not a client engagement.
+        </p>
+      )}
+      <ProjectVisual visual={project.visual} className="aspect-[16/9] rounded-xl" />
+      <p className="-mt-5 text-xs text-slate-500">Illustrative visual — real screenshots will be added when available.</p>
+      {[
+        ['Project overview', project.overview],
+        ['Business challenge', project.challenge],
+        [concept ? 'Proposed solution' : 'Solution', project.solution],
+      ].map(([h, t]) => (
+        <div key={h}>
+          <h3 className="font-display text-lg font-bold text-white">{h}</h3>
+          <p className="mt-2 leading-relaxed text-slate-300">{t}</p>
+        </div>
+      ))}
+      <div>
+        <h3 className="font-display text-lg font-bold text-white">Technologies</h3>
+        <ul className="mt-3 flex flex-wrap gap-2">{project.technologies.map((t) => <li key={t} className="rounded-md border border-white/10 px-2.5 py-1 text-sm text-slate-300">{t}</li>)}</ul>
+      </div>
+      <div>
+        <h3 className="font-display text-lg font-bold text-white">Results</h3>
+        {project.results.length ? (
+          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-300">{project.results.map((r) => <li key={r}>{r}</li>)}</ul>
+        ) : (
+          <p className="mt-2 text-slate-400">{concept ? 'Not applicable — this is a concept demonstration.' : 'Results will be published once they have been measured and verified.'}</p>
+        )}
+      </div>
+      <div className="flex flex-wrap gap-3 border-t border-white/8 pt-6">
+        {project.link && <Button to="/#products" onClick={onClose} arrow>View product</Button>}
+        <Button to="/#contact" variant="outline" onClick={onClose}>Discuss a similar project</Button>
+      </div>
+    </div>
+  )
+}
+
+export default function Work() {
+  const [cat, setCat] = useState('All')
+  const [open, setOpen] = useState(null)
+  const close = useCallback(() => setOpen(null), [])
+  const list = useMemo(() => (cat === 'All' ? projects : projects.filter((p) => p.category === cat)), [cat])
+  const counts = useMemo(() => ({ All: projects.length, ...Object.fromEntries(projectCategories.map((c) => [c, projects.filter((p) => p.category === c).length])) }), [])
+
+  return (
+    <Section id="portfolio">
+      <Glow className="top-20 -right-60" color="bg-sky/10" />
+      <SectionHeading
+        eyebrow="07 · Our Work"
+        title="Turning Ideas Into Digital Reality."
+        description="Our own products and concept demonstrations — each clearly labelled. Client case studies will be added as projects are completed and approved."
+      />
+
+      <Reveal className="mt-12 flex flex-col gap-4">
+        <FilterChips label="Filter projects by category" options={['All', ...projectCategories]} value={cat} onChange={setCat} counts={counts} />
+        <ul className="flex flex-wrap items-center gap-2" aria-label="Label legend">
+          <li className="mr-1 text-xs text-slate-500">Labels:</li>
+          {Object.keys(projectTypes).map((k) => <li key={k}><ProjectTypeBadge type={k} /></li>)}
+        </ul>
+      </Reveal>
+
+      <p className="sr-only" aria-live="polite">Showing {list.length} projects</p>
+      <motion.div layout className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {list.map((p, i) => (
+            <motion.div
+              key={p.slug}
+              layout
+              initial={{ opacity: 0, y: 30, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2 } }}
+              viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+              transition={{ duration: 0.6, delay: 0.06 * (i % 3), ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Tilt max={4} className="h-full">
+                <ProjectCard project={p} onOpen={setOpen} />
+              </Tilt>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+      {list.length === 0 && <p className="mt-10 text-slate-400">No entries in this category yet — case studies will appear here as projects are completed.</p>}
+
+      <Modal open={Boolean(open)} onClose={close} title={open?.title ?? ''} label="Case study" wide>
+        {open && <CaseStudy project={open} onClose={close} />}
+      </Modal>
+    </Section>
+  )
+}
