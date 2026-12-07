@@ -1,21 +1,23 @@
 import { config, integrations } from '../config'
 
 /**
- * Lead submission layer.
+ * Lead submission layer. All enquiry forms go through this module.
  *
- * All enquiry forms go through this module, so connecting the website to
- * an Express API or to NEXCRM later only requires setting
- * VITE_LEAD_ENDPOINT (and, if needed, adapting `toLeadPayload`).
+ * Two ways to receive submissions (set one in Vercel → Environment Variables):
+ *  1. VITE_WEB3FORMS_KEY  — free Web3Forms access key; each enquiry is emailed
+ *     to the address the key was created with. No backend needed.
+ *  2. VITE_LEAD_ENDPOINT  — your own API / NEXCRM endpoint that accepts JSON.
  *
- * When no endpoint is configured the functions throw a `DemoModeError`
- * so the UI can tell the visitor plainly that nothing was sent.
+ * With neither set, the forms hand the enquiry to the visitor's email app.
  */
-export class DemoModeError extends Error {
+export class NoFormServiceError extends Error {
   constructor() {
-    super('Form service not configured')
-    this.name = 'DemoModeError'
+    super('No form service configured')
+    this.name = 'NoFormServiceError'
   }
 }
+
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit'
 
 /** Normalised payload shape — designed to map cleanly onto CRM lead fields. */
 export function toLeadPayload(formType, values) {
@@ -40,19 +42,57 @@ export function toLeadPayload(formType, values) {
   }
 }
 
-export async function submitLead(formType, values) {
-  if (!integrations.leads) throw new DemoModeError()
-  const res = await fetch(config.leadEndpoint, {
+const formTitles = {
+  'project-enquiry': 'New project enquiry',
+  'demo-request': 'New demo request',
+  'product-enquiry': 'New product enquiry',
+}
+
+/** Flat, readable fields for the notification email Web3Forms sends. */
+function toEmailFields(formType, values) {
+  const p = toLeadPayload(formType, values)
+  const fields = {
+    Name: p.contact.name,
+    Email: p.contact.email,
+    Phone: p.contact.phone,
+    Company: p.contact.company,
+    Industry: p.details.industry,
+    Service: p.details.service,
+    Product: p.details.product,
+    Budget: p.details.budget,
+    Message: p.details.message,
+  }
+  return Object.fromEntries(Object.entries(fields).filter(([, v]) => v))
+}
+
+async function postJson(url, body) {
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(toLeadPayload(formType, values)),
+    body: JSON.stringify(body),
   })
-  if (!res.ok) throw new Error(`Request failed (${res.status})`)
-  return res.json().catch(() => ({}))
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok || data.success === false) throw new Error(data.message || `Request failed (${res.status})`)
+  return data
+}
+
+export async function submitLead(formType, values) {
+  if (config.web3formsKey) {
+    const title = formTitles[formType] ?? 'New website enquiry'
+    return postJson(WEB3FORMS_URL, {
+      access_key: config.web3formsKey,
+      subject: `${title} — ${values.fullName?.trim() || 'Website visitor'}`,
+      from_name: 'Nexus Tech website',
+      replyto: values.email?.trim(),
+      ...toEmailFields(formType, values),
+    })
+  }
+  if (config.leadEndpoint) return postJson(config.leadEndpoint, toLeadPayload(formType, values))
+  throw new NoFormServiceError()
 }
 
 export async function submitApplication(values, file) {
-  if (!integrations.careers) throw new DemoModeError()
+  if (!integrations.careers) throw new NoFormServiceError()
   const data = new FormData()
   Object.entries(values).forEach(([k, v]) => data.append(k, v ?? ''))
   if (file) data.append('resume', file)
@@ -61,7 +101,7 @@ export async function submitApplication(values, file) {
   return res.json().catch(() => ({}))
 }
 
-/** Plain-text version of an enquiry, used for the email fallback in demo mode. */
+/** Plain-text version of an enquiry, used for the email hand-off. */
 export function leadToText(values, labels) {
   return Object.entries(labels)
     .filter(([key]) => values[key])

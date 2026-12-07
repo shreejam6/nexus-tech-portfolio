@@ -1,25 +1,20 @@
 import { useState } from 'react'
-import { AlertCircle, CheckCircle2, Copy, Info, Mail } from 'lucide-react'
-
-/** Persistent notice shown above forms while no form service is connected. */
-export function DemoNotice() {
-  return (
-    <div className="flex gap-3 rounded-lg border border-amber-300/25 bg-amber-400/[0.08] p-4 text-sm text-amber-100" role="note">
-      <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-      <p>
-        <strong className="font-semibold">Demo mode:</strong> this form validates your details but is not yet connected to a form
-        service, so submissions are <strong className="font-semibold">not sent</strong>. You can email the same details using the
-        option shown after you submit.
-      </p>
-    </div>
-  )
-}
+import { AlertCircle, CheckCircle2, Copy, Mail } from 'lucide-react'
 
 /**
  * Result panel after submit.
- * status: 'demo' | 'success' | 'error'
+ * status: 'success' | 'error' | 'email'
+ *  - email: no form service is connected, so the enquiry was handed to the
+ *    visitor's email app (pre-filled) — they just need to press Send.
  */
-export function FormResult({ status, mailto, plainText, onReset, successText = 'Thank you — your enquiry has been received. We will get back to you shortly.' }) {
+export function FormResult({
+  status,
+  mailto,
+  plainText,
+  onReset,
+  note,
+  successText = 'Thank you — your enquiry has been received. We will get back to you shortly.',
+}) {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
@@ -57,19 +52,19 @@ export function FormResult({ status, mailto, plainText, onReset, successText = '
     )
   }
 
-  // demo
+  // email hand-off
   return (
-    <div role="alert" className="rounded-lg border border-amber-300/30 bg-amber-400/[0.08] p-5 text-amber-50">
+    <div role="status" className="rounded-lg border border-sky/30 bg-sky/[0.08] p-5 text-slate-100">
       <div className="flex gap-3">
-        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+        <Mail className="mt-0.5 h-5 w-5 shrink-0 text-sky" aria-hidden="true" />
         <div>
-          <p className="font-semibold">Your details look good — but nothing has been sent.</p>
-          <p className="mt-1 text-sm">
-            This website’s form service has not been connected yet. To reach us now, send the same details from your email app.
+          <p className="font-semibold text-white">Almost done — press Send in your email app</p>
+          <p className="mt-1 text-sm text-slate-300">
+            We have opened your email app with your details filled in.{note ? ` ${note}` : ''} If it did not open, use the buttons below.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <a href={mailto} className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-ink hover:bg-mist">
-              <Mail className="h-4 w-4" aria-hidden="true" />Open in email app
+              <Mail className="h-4 w-4" aria-hidden="true" />Open email app
             </a>
             <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-4 text-sm font-semibold text-white hover:bg-white/10">
               <Copy className="h-4 w-4" aria-hidden="true" />{copied ? 'Copied' : 'Copy details'}

@@ -57,12 +57,12 @@ git push -u origin main
    - Build Command: `npm run build`
    - Output Directory: `dist`
 4. *(Optional)* Under **Environment Variables**, add the values from `.env.example`:
-   - `VITE_LEAD_ENDPOINT`
+   - `VITE_WEB3FORMS_KEY` (see "Making the contact form send" below)
    - `VITE_WHATSAPP_NUMBER`
    - `VITE_GA_MEASUREMENT_ID`
    - and the others listed there
 
-   Leave them empty for now if you don't have them yet. The forms keep running in demo mode until `VITE_LEAD_ENDPOINT` is set.
+   Leave them empty for now if you don't have them yet. Until a form key is set, the forms open the visitor's email app with the enquiry filled in.
 5. Click **Deploy**. After about a minute you get a live link like `nexus-tech-website.vercel.app`. Open it and check the site.
 
 ### 3. Add your domain in Vercel
@@ -153,11 +153,25 @@ To update the site, build again and re-upload the contents of `dist/`.
 
 ---
 
+## Making the contact form send to your inbox (no backend needed)
+
+1. Go to https://web3forms.com and enter **admin@nexus-tech.co.in** to get a free **Access Key**.
+   - It arrives by email. The free plan covers 250 submissions a month.
+2. In Vercel, open **Project → Settings → Environment Variables**.
+   - Add `VITE_WEB3FORMS_KEY` with that key, and select all environments.
+3. Open **Deployments**, click **⋯** on the latest deployment, then **Redeploy**.
+   - The key is read when the site is built, so this step is required.
+4. Send a test enquiry from the live site and check the admin inbox, including the spam folder the first time.
+
+Until a key is set, the forms open the visitor's email app with their enquiry already filled in.
+The careers form works the same way: the applicant attaches their resume in their email app.
+
+---
+
 ## After launch (recommended)
 
 - **Google Search Console** (https://search.google.com/search-console):
   1. Add `nexus-tech.co.in`.
   2. Verify it with the TXT record Google gives you (add it in GoDaddy DNS).
   3. Submit `https://nexus-tech.co.in/sitemap.xml`.
-- **Business email**: set up `hello@nexus-tech.co.in` through GoDaddy Email, Google Workspace or Zoho Mail. Each provider gives you MX records to add in GoDaddy DNS.
-- **Make the forms send for real**: set `VITE_LEAD_ENDPOINT` in Vercel to a form service or your own API, then redeploy.
+- **Business email**: set up `admin@nexus-tech.co.in` through GoDaddy Email, Google Workspace or Zoho Mail. Each provider gives you MX records to add in GoDaddy DNS.

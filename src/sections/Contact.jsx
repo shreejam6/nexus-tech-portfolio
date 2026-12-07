@@ -97,8 +97,9 @@ export default function Contact() {
               <InfoRow icon={Mail} label="Business email"><a href={`mailto:${site.contact.email}`} className="hover:text-sky">{site.contact.email}</a></InfoRow>
               <InfoRow icon={Phone} label="Business phone">
                 {site.contact.phones.map((p) => (
-                  <a key={p.href} href={`tel:${p.href}`} className="block hover:text-sky">
-                    {p.display} <span className="text-slate-500">· {p.name}</span>
+                  <a key={p.href} href={`tel:${p.href}`} className="group block py-1 first:pt-0 last:pb-0">
+                    <span className="block font-medium text-white">{p.name}</span>
+                    <span className="block text-slate-300 transition-colors group-hover:text-sky">{p.display}</span>
                   </a>
                 ))}
               </InfoRow>
@@ -120,7 +121,16 @@ export default function Contact() {
                 <WhatsAppIcon className="h-4 w-4" />Chat on WhatsApp
               </a>
             ) : (
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">Our WhatsApp business line is being set up. Until then, please use the form or email us.</p>
+              <div className="mt-4 space-y-3">
+                <p className="text-sm leading-relaxed text-slate-400">Prefer to talk? Call us directly.</p>
+                <div className="flex flex-wrap gap-2">
+                  {site.contact.phones.map((p) => (
+                    <a key={p.href} href={`tel:${p.href}`} className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-4 text-sm font-semibold text-white transition-colors hover:border-sky/50 hover:bg-sky/10">
+                      <Phone className="h-4 w-4 text-sky" aria-hidden="true" />Call {p.name.split(' ')[0]}
+                    </a>
+                  ))}
+                </div>
+              </div>
             )}
           </StaggerItem>
 

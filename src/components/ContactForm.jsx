@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Loader2, Send } from 'lucide-react'
 import FormField from './ui/FormField'
-import { DemoNotice, FormResult } from './ui/FormStatus'
+import { FormResult } from './ui/FormStatus'
 import { useForm } from '../hooks/useForm'
 import { rules } from '../lib/validation'
-import { DemoModeError, leadToText, submitLead } from '../lib/leads'
+import { NoFormServiceError, leadToText, submitLead } from '../lib/leads'
 import { trackEvent } from '../lib/analytics'
 import { integrations } from '../config'
 import { site } from '../data/site'
@@ -48,7 +48,7 @@ export default function ContactForm({ variant = 'project', defaultService = '', 
     [defaultService, defaultIndustry, defaultProduct, isDemo],
   )
   const { values, field, validateAll, reset, formRef } = useForm(initial, isDemo ? demoSchema : projectSchema)
-  const [status, setStatus] = useState('idle') // idle | submitting | success | error | demo
+  const [status, setStatus] = useState('idle') // idle | submitting | success | error | email
 
   const subject = isDemo ? `Demo request: ${values.product}` : `Project enquiry: ${values.service || 'General'}`
   const plainText = leadToText(values, labels)
@@ -57,13 +57,19 @@ export default function ContactForm({ variant = 'project', defaultService = '', 
   const onSubmit = async (e) => {
     e.preventDefault()
     if (!validateAll()) return
+    // No form service connected yet: hand the enquiry to the visitor's email app.
+    if (!integrations.leads) {
+      window.location.href = mailto
+      setStatus('email')
+      return
+    }
     setStatus('submitting')
     try {
       await submitLead(isDemo ? 'demo-request' : 'project-enquiry', values)
       trackEvent('generate_lead', { form: variant })
       setStatus('success')
     } catch (err) {
-      setStatus(err instanceof DemoModeError ? 'demo' : 'error')
+      setStatus(err instanceof NoFormServiceError ? 'email' : 'error')
     }
   }
 
@@ -76,7 +82,6 @@ export default function ContactForm({ variant = 'project', defaultService = '', 
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-5" aria-label={isDemo ? 'Request a demo' : 'Project enquiry'}>
-      {!integrations.leads && <DemoNotice />}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField label="Full Name" required autoComplete="name" placeholder="Your full name" {...field('fullName')} />
@@ -106,7 +111,7 @@ export default function ContactForm({ variant = 'project', defaultService = '', 
         />
       </div>
 
-      {(status === 'demo' || status === 'error') && <FormResult status={status} mailto={mailto} plainText={plainText} />}
+      {(status === 'email' || status === 'error') && <FormResult status={status} mailto={mailto} plainText={plainText} />}
 
       <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-slate-500 sm:max-w-xs">

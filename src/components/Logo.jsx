@@ -24,7 +24,7 @@ export function LogoMark({ className = 'h-8 w-8' }) {
 /**
  * Full logo (vector, text converted to shapes, so it renders identically everywhere).
  * variant="wordmark" — icon + name, for the navbar.
- * variant="full"     — icon + name + "Smart tech. Simply built.", for the footer.
+ * variant="full"     — icon + name + "We Build, What's next", for the footer.
  */
 export default function Logo({ variant = 'wordmark', className = '' }) {
   const full = variant === 'full'

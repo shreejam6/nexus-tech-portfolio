@@ -47,7 +47,7 @@ export default function Footer() {
             <ul className="mt-8 space-y-3 text-[14px] text-slate-300">
               <li><a href={`mailto:${site.contact.email}`} className="inline-flex items-center gap-3 hover:text-white"><Mail className="h-4 w-4 text-sky" aria-hidden="true" />{site.contact.email}</a></li>
               {site.contact.phones.map((p) => (
-                <li key={p.href}><a href={`tel:${p.href}`} className="inline-flex items-center gap-3 hover:text-white"><Phone className="h-4 w-4 text-sky" aria-hidden="true" /><span>{p.display} <span className="text-slate-500">· {p.name}</span></span></a></li>
+                <li key={p.href}><a href={`tel:${p.href}`} className="inline-flex items-center gap-3 hover:text-white"><Phone className="h-4 w-4 text-sky" aria-hidden="true" /><span>{p.name} <span className="text-slate-500">·</span> {p.display}</span></a></li>
               ))}
               <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 text-sky" aria-hidden="true" /><span>{site.contact.address.join(', ')}</span></li>
             </ul>

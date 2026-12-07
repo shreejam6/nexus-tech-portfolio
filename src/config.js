@@ -1,13 +1,15 @@
 /**
  * Runtime integration settings, read from Vite environment variables.
  * Copy `.env.example` to `.env` and fill in the values you have.
- * Any integration left empty stays switched off — the UI then says so
- * honestly instead of pretending the feature works.
+ * Any integration left empty stays switched off and the site falls back
+ * to email / phone links instead.
  */
 const env = import.meta.env
 
 export const config = {
-  /** Endpoint that accepts JSON enquiries (your Express API, NEXCRM, Formspree, etc.). */
+  /** Web3Forms access key (free) — enquiries are emailed to you. No backend needed. */
+  web3formsKey: env.VITE_WEB3FORMS_KEY || '',
+  /** Or: your own endpoint that accepts JSON enquiries (Express API, NEXCRM, etc.). */
   leadEndpoint: env.VITE_LEAD_ENDPOINT || '',
   /** Endpoint that accepts multipart job applications (with resume). */
   careersEndpoint: env.VITE_CAREERS_ENDPOINT || '',
@@ -20,7 +22,7 @@ export const config = {
 }
 
 export const integrations = {
-  leads: Boolean(config.leadEndpoint),
+  leads: Boolean(config.web3formsKey || config.leadEndpoint),
   careers: Boolean(config.careersEndpoint),
   whatsapp: Boolean(config.whatsappNumber),
 }

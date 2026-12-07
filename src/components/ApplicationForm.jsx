@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
 import { FileText, Loader2, Send, Upload, X } from 'lucide-react'
 import FormField from './ui/FormField'
-import { DemoNotice, FormResult } from './ui/FormStatus'
+import { FormResult } from './ui/FormStatus'
 import { useForm } from '../hooks/useForm'
 import { rules } from '../lib/validation'
-import { DemoModeError, leadToText, submitApplication } from '../lib/leads'
+import { NoFormServiceError, leadToText, submitApplication } from '../lib/leads'
 import { integrations } from '../config'
 import { site } from '../data/site'
 import { roleInterests } from '../data/careers'
@@ -44,12 +44,18 @@ export default function ApplicationForm() {
     const ok = validateAll()
     if (!file) setFileError('Please attach your resume.')
     if (!ok || !file) return
+    // No upload service connected yet: hand the application to the visitor's email app.
+    if (!integrations.careers) {
+      window.location.href = mailto
+      setStatus('email')
+      return
+    }
     setStatus('submitting')
     try {
       await submitApplication(values, file)
       setStatus('success')
     } catch (err) {
-      setStatus(err instanceof DemoModeError ? 'demo' : 'error')
+      setStatus(err instanceof NoFormServiceError ? 'email' : 'error')
     }
   }
 
@@ -62,7 +68,6 @@ export default function ApplicationForm() {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-5" aria-label="Job application">
-      {!integrations.careers && <DemoNotice />}
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField label="Full Name" required autoComplete="name" {...field('fullName')} />
         <FormField label="Email Address" required type="email" autoComplete="email" {...field('email')} />
@@ -101,7 +106,7 @@ export default function ApplicationForm() {
         </div>
       </div>
 
-      {(status === 'demo' || status === 'error') && <FormResult status={status} mailto={mailto} plainText={plainText} />}
+      {(status === 'email' || status === 'error') && <FormResult status={status} mailto={mailto} plainText={plainText} note="Please attach your resume before sending." />}
 
       <div className="flex justify-end">
         <button type="submit" disabled={status === 'submitting'} className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand px-6 font-display font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
