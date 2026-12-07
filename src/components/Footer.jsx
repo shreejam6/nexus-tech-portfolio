@@ -32,21 +32,23 @@ export default function Footer() {
   const socials = [
     { label: 'LinkedIn', href: site.social.linkedin, Icon: LinkedInIcon },
     { label: 'Instagram', href: site.social.instagram, Icon: InstagramIcon },
-    ...(wa ? [{ label: 'WhatsApp', href: wa, Icon: WhatsAppIcon }] : []),
-  ]
+    { label: 'WhatsApp', href: wa, Icon: WhatsAppIcon },
+  ].filter((s) => s.href)
 
   return (
     <footer className="relative text-white">
       <div className="container-x pt-12 pb-10">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_2.6fr]">
           <div>
-            <AnchorLink to="/#top" aria-label="Nexus Tech — home"><Logo /></AnchorLink>
+            <AnchorLink to="/#top" aria-label="Nexus Tech — home"><Logo variant="full" /></AnchorLink>
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-slate-400">
               A technology and software development company helping businesses innovate, automate and scale through custom software, CRM systems, automation and data.
             </p>
             <ul className="mt-8 space-y-3 text-[14px] text-slate-300">
               <li><a href={`mailto:${site.contact.email}`} className="inline-flex items-center gap-3 hover:text-white"><Mail className="h-4 w-4 text-sky" aria-hidden="true" />{site.contact.email}</a></li>
-              <li><a href={`tel:${site.contact.phoneHref}`} className="inline-flex items-center gap-3 hover:text-white"><Phone className="h-4 w-4 text-sky" aria-hidden="true" />{site.contact.phone}</a></li>
+              {site.contact.phones.map((p) => (
+                <li key={p.href}><a href={`tel:${p.href}`} className="inline-flex items-center gap-3 hover:text-white"><Phone className="h-4 w-4 text-sky" aria-hidden="true" /><span>{p.display} <span className="text-slate-500">· {p.name}</span></span></a></li>
+              ))}
               <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 text-sky" aria-hidden="true" /><span>{site.contact.address.join(', ')}</span></li>
             </ul>
             <div className="mt-8 flex gap-2">

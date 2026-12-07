@@ -19,17 +19,18 @@ export const site = {
   url: 'https://nexus-tech.co.in',
 
   contact: {
-    email: 'hello@nexustech.example', // PLACEHOLDER
-    careersEmail: 'careers@nexustech.example', // PLACEHOLDER
-    phone: '+00 0000 000 000', // PLACEHOLDER (display format)
-    phoneHref: '+000000000000', // PLACEHOLDER (tel: format)
+    email: 'admin@nexus-tech.co.in',
+    careersEmail: 'admin@nexus-tech.co.in',
+    phones: [
+      { name: 'Shreekrishna', display: '+91 91689 46655', href: '+919168946655' },
+      { name: 'Tanmay', display: '+91 86686 47605', href: '+918668647605' },
+    ],
     address: ['Office address to be confirmed', 'City, Country'], // PLACEHOLDER
     hours: 'Monday – Friday, business hours', // PLACEHOLDER
   },
 
   social: {
-    // PLACEHOLDER: replace with your company pages
-    linkedin: 'https://www.linkedin.com/',
-    instagram: 'https://www.instagram.com/',
+    linkedin: 'https://www.linkedin.com/in/nexus-tech-b42a93454',
+    instagram: '', // add the Instagram page URL here to show the icon in the footer
   },
 }

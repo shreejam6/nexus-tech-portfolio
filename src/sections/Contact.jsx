@@ -95,7 +95,13 @@ export default function Contact() {
             <h3 className={label}>Contact details</h3>
             <div className="mt-2 divide-y divide-white/8">
               <InfoRow icon={Mail} label="Business email"><a href={`mailto:${site.contact.email}`} className="hover:text-sky">{site.contact.email}</a></InfoRow>
-              <InfoRow icon={Phone} label="Business phone"><a href={`tel:${site.contact.phoneHref}`} className="hover:text-sky">{site.contact.phone}</a></InfoRow>
+              <InfoRow icon={Phone} label="Business phone">
+                {site.contact.phones.map((p) => (
+                  <a key={p.href} href={`tel:${p.href}`} className="block hover:text-sky">
+                    {p.display} <span className="text-slate-500">· {p.name}</span>
+                  </a>
+                ))}
+              </InfoRow>
               <InfoRow icon={MapPin} label="Office">{site.contact.address.map((l) => <span key={l} className="block">{l}</span>)}</InfoRow>
               <InfoRow icon={Clock} label="Hours">{site.contact.hours}</InfoRow>
               <InfoRow icon={LinkedInIcon} label="LinkedIn">

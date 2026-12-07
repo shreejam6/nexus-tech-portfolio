@@ -1,33 +1,41 @@
+import { useId } from 'react'
+
 /**
- * Nexus Tech mark: an "N" drawn as a connection between two nodes —
- * the point where systems, ideas and businesses meet.
+ * Nexus Tech mark: a rounded "n" with the green "spark" dot.
+ * Inline so it stays crisp at any size and can be animated.
  */
 export function LogoMark({ className = 'h-8 w-8' }) {
+  const id = useId()
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+    <svg viewBox="0 0 512 512" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id="nx-mark" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#3983FF" />
-          <stop offset="1" stopColor="#1047B8" />
+        <linearGradient id={id} x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#4C93FF" />
+          <stop offset="1" stopColor="#2F76F0" />
         </linearGradient>
       </defs>
-      <rect width="32" height="32" rx="8" fill="url(#nx-mark)" />
-      <path d="M10 22.5V9.5l12 13V9.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="10" cy="9.5" r="2.4" fill="#fff" />
-      <circle cx="22" cy="22.5" r="2.4" fill="#C7DCFF" />
+      <rect width="512" height="512" rx="116" fill={`url(#${id})`} />
+      <path d="M150 360V262a87.5 87.5 0 0 1 175 0v98" fill="none" stroke="#fff" strokeWidth="74" strokeLinecap="round" />
+      <circle cx="380" cy="128" r="40" fill="#8BD64A" />
     </svg>
   )
 }
 
-export default function Logo({ tone = 'light', className = '' }) {
-  const text = tone === 'light' ? 'text-white' : 'text-ink'
-  const sub = tone === 'light' ? 'text-sky' : 'text-brand'
+/**
+ * Full logo (vector, text converted to shapes, so it renders identically everywhere).
+ * variant="wordmark" — icon + name, for the navbar.
+ * variant="full"     — icon + name + "Smart tech. Simply built.", for the footer.
+ */
+export default function Logo({ variant = 'wordmark', className = '' }) {
+  const full = variant === 'full'
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <LogoMark />
-      <span className={`font-display text-[17px] font-extrabold tracking-[0.04em] ${text}`}>
-        NEXUS<span className={`ml-1.5 font-semibold ${sub}`}>TECH</span>
-      </span>
-    </span>
+    <img
+      src={full ? '/logo/nexus-tech-logo-dark.svg' : '/logo/nexus-tech-logo-dark-wordmark.svg'}
+      alt="Nexus Tech"
+      width={full ? 2000 : 2378}
+      height={512}
+      className={`${full ? 'h-14' : 'h-10'} w-auto select-none ${className}`}
+      draggable="false"
+    />
   )
 }

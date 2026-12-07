@@ -68,9 +68,8 @@ function ConvergenceVisual() {
         {/* Hub sits at the centre of the shared area */}
         <circle cx="170" cy="153" r="30" fill="#1556DB" opacity="0.18" className="nexus-breathe" style={{ transformOrigin: '170px 153px' }} />
         <circle cx="170" cy="153" r="20" fill="#1556DB" />
-        <path d="M162 161v-16l16 16v-16" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="162" cy="145" r="2.2" fill="#fff" />
-        <circle cx="178" cy="161" r="2.2" fill="#C7DCFF" />
+        <path d="M164 160v-5.5a6 6 0 0 1 12 0v5.5" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="179.5" cy="143.5" r="2.8" fill="#8BD64A" />
       </svg>
       <figcaption className="mt-3 text-center text-xs font-medium tracking-[0.14em] text-slate-500 uppercase">Where solutions are made</figcaption>
     </figure>

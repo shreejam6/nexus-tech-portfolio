@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#3983FF"/><stop offset="1" stop-color="#1047B8"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M10 22.5V9.5l12 13V9.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="9.5" r="2.4" fill="#fff"/><circle cx="22" cy="22.5" r="2.4" fill="#C7DCFF"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Nexus Tech">
+  <defs>
+    <linearGradient id="m" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C93FF"/><stop offset="1" stop-color="#2F76F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#m)"/>
+  <path d="M150 360V262a87.5 87.5 0 0 1 175 0v98" fill="none" stroke="#fff" stroke-width="74" stroke-linecap="round"/>
+  <circle cx="380" cy="128" r="40" fill="#8BD64A"/>
+</svg>
