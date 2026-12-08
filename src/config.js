@@ -26,7 +26,7 @@ export const integrations = {
   whatsapp: Boolean(config.whatsappNumber),
 }
 
-export function whatsappLink(message = "Hello Nexus Tech, I'd like to discuss a project.") {
+export function whatsappLink(message = "Hello Nexus Tech, We'd like to discuss a project.") {
   if (!integrations.whatsapp) return null
   return `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`
 }
