@@ -4,6 +4,8 @@
  * Any integration left empty stays switched off and the site falls back
  * to email / phone links instead.
  */
+import { site } from './data/site.js'
+
 const env = import.meta.env
 
 export const config = {
@@ -11,8 +13,8 @@ export const config = {
   web3formsKey: env.VITE_WEB3FORMS_KEY || '',
   /** Or: your own endpoint that accepts JSON enquiries (Express API, NEXCRM, etc.). */
   leadEndpoint: env.VITE_LEAD_ENDPOINT || '',
-  /** WhatsApp number in international format, digits only, e.g. 919800000000. */
-  whatsappNumber: (env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
+  /** WhatsApp number in international format, digits only. Defaults to the Sales number in data/site.js. */
+  whatsappNumber: (env.VITE_WHATSAPP_NUMBER || site.contact.whatsapp || '').replace(/\D/g, ''),
   /** Google Analytics 4 measurement ID, e.g. G-XXXXXXX. */
   gaMeasurementId: env.VITE_GA_MEASUREMENT_ID || '',
   /** Meta Pixel ID. */

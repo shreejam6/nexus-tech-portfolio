@@ -116,7 +116,7 @@ export default function ContactForm({ variant = 'project', defaultService = '', 
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-brand px-6 font-display font-semibold text-white shadow-[0_8px_24px_-8px_rgb(21_86_219/0.6)] transition-colors hover:bg-brand-700 disabled:opacity-60"
+          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-brand px-6 font-display font-semibold text-white shadow-[0_8px_24px_-8px_rgb(21_86_219/0.6)] transition-colors hover:bg-brand-700 disabled:opacity-60"
         >
           {status === 'submitting' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
           {status === 'submitting' ? 'Sending…' : submitLabel ?? (isDemo ? 'Request a Demo' : 'Send Enquiry')}

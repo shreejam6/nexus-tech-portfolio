@@ -24,6 +24,8 @@ export const site = {
       { name: 'Sales', display: '+91 91689 46655', href: '+919168946655' },
       { name: 'Tech', display: '+91 86686 47605', href: '+918668647605' },
     ],
+    // WhatsApp chat goes to the Sales number (international format, digits only)
+    whatsapp: '919168946655',
     address: ['Pune, Maharashtra'],
     hours: '24/7 — all days of the week',
   },

@@ -116,9 +116,12 @@ export default function Contact() {
               <h3 className="font-display text-lg font-bold text-white">WhatsApp enquiry</h3>
             </div>
             {wa ? (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 font-display font-semibold text-ink hover:brightness-95">
-                <WhatsAppIcon className="h-4 w-4" />Chat on WhatsApp
-              </a>
+              <div className="mt-4 space-y-4">
+                <p className="text-sm leading-relaxed text-slate-400">Message our sales team on WhatsApp and we'll reply as soon as we can.</p>
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 font-display font-semibold text-ink hover:brightness-95">
+                  <WhatsAppIcon className="h-4 w-4" />Chat on WhatsApp
+                </a>
+              </div>
             ) : (
               <div className="mt-4 space-y-3">
                 <p className="text-sm leading-relaxed text-slate-400">Prefer to talk? Call us directly.</p>
