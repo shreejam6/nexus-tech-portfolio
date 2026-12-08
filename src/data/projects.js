@@ -76,6 +76,24 @@ export const projects = [
     results: [],
   },
   {
+    slug: 'yes-academy-tl-dashboard',
+    title: 'YES Academy — Team Leader Dashboard',
+    type: 'client',
+    category: 'Analytics & Dashboards',
+    industry: 'Education & Coaching',
+    visual: 'education',
+    video: { src: '/work/yes-academy-dashboard-demo.mp4', poster: '/work/yes-academy-dashboard-poster.jpg', duration: '0:28', uploaded: '2026-12-09' },
+    summary: 'A team leader dashboard for YES Academy that brings counsellor calls, follow-ups, lead allocation and Excel reports into one live view.',
+    overview:
+      'A dashboard built for YES Academy’s team leaders to run their counselling team from one screen: who is calling, which leads need attention and how the team is performing. The demo video uses sample names and figures.',
+    challenge:
+      'Counselling teams work from many spreadsheets and calls at once. Without one view, it is hard for a team leader to see live activity, spot overdue callbacks, share out new leads fairly and prepare performance reports.',
+    solution:
+      'An executive overview with a live pulse of calls, active hours and active counsellors, dialled numbers, enrolments and conversion, and a team leaderboard; counsellor cards and profiles with allotted leads, performance and activity; an activity tracker with today’s calls and active time; a Needs Attention view with pending, overdue and due-today follow-ups; custom Excel reports by counsellor and section; lead allocation from pasted Excel rows or an uploaded workbook with a preview before assigning; and light and dark modes.',
+    technologies: ['Web dashboard', 'Excel import & export', 'Live activity tracking', 'Reports'],
+    results: [],
+  },
+  {
     slug: 'nexus-tech-corporate-website',
     title: 'Nexus Tech Corporate Website',
     type: 'internal',

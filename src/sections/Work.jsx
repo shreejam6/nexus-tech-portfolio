@@ -118,7 +118,7 @@ export default function Work() {
         description="Real projects we have delivered, with demo videos, followed by our own products and concept demonstrations — each clearly labelled."
       />
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
         {featured.map((p, i) => <FeaturedProject key={p.slug} project={p} onOpen={setOpen} index={i} />)}
       </div>
 
