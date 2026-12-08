@@ -10,7 +10,6 @@ export const mainNav = [
 ]
 
 export const secondaryNav = [
-  { label: 'Careers', id: 'careers' },
   { label: 'Insights', id: 'insights' },
 ]
 

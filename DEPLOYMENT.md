@@ -14,7 +14,7 @@ The project already includes `vercel.json` for this.
 Open `src/data/site.js` and replace every value marked `PLACEHOLDER`:
 
 - company legal name
-- email and careers email (for example `hello@nexus-tech.co.in`)
+- email (for example `hello@nexus-tech.co.in`)
 - phone number
 - office address
 - business hours
@@ -164,7 +164,6 @@ To update the site, build again and re-upload the contents of `dist/`.
 4. Send a test enquiry from the live site and check the admin inbox, including the spam folder the first time.
 
 Until a key is set, the forms open the visitor's email app with their enquiry already filled in.
-The careers form works the same way: the applicant attaches their resume in their email app.
 
 ---
 

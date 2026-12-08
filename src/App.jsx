@@ -23,7 +23,7 @@ const legacy = [
   ['solutions', 'solutions'], ['solutions/:slug', 'solutions', 'solution-'],
   ['products', 'products'], ['products/:slug', 'products'],
   ['portfolio', 'portfolio'], ['portfolio/:slug', 'portfolio'],
-  ['contact', 'contact'], ['careers', 'careers'],
+  ['contact', 'contact'], ['careers', 'contact'],
   ['blog', 'insights'], ['blog/:slug', 'insights'],
 ].map(([path, id, prefix]) => ({ path, element: <ToSection id={id} prefix={prefix} /> }))
 

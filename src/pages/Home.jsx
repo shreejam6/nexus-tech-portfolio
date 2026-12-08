@@ -6,7 +6,6 @@ import Products from '../sections/Products'
 import WhyUs from '../sections/WhyUs'
 import Work from '../sections/Work'
 import Insights from '../sections/Insights'
-import Careers from '../sections/Careers'
 import Contact from '../sections/Contact'
 import { useSEO } from '../hooks/useSEO'
 import { homeSeo } from '../data/seo'
@@ -27,7 +26,6 @@ export default function Home() {
       <WhyUs />
       <Work />
       <Insights />
-      <Careers />
       <Contact />
     </>
   )

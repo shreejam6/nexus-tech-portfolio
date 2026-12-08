@@ -87,16 +87,6 @@ export async function submitLead(formType, values) {
   throw new NoFormServiceError()
 }
 
-export async function submitApplication(values, file) {
-  if (!integrations.careers) throw new NoFormServiceError()
-  const data = new FormData()
-  Object.entries(values).forEach(([k, v]) => data.append(k, v ?? ''))
-  if (file) data.append('resume', file)
-  const res = await fetch(config.careersEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-  if (!res.ok) throw new Error(`Request failed (${res.status})`)
-  return res.json().catch(() => ({}))
-}
-
 /** Plain-text version of an enquiry, used for the email hand-off. */
 export function leadToText(values, labels) {
   return Object.entries(labels)

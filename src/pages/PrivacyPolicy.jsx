@@ -9,14 +9,14 @@ const sections = [
     body: ['We collect information you choose to provide, and limited technical information when you use the website.'],
     list: [
       'Contact details you submit through our forms, such as your name, company, email address and phone number.',
-      'Details about your project, enquiry or job application, including any resume you upload.',
+      'Details about your project or enquiry.',
       'Technical data such as browser type, device and pages visited, if analytics are enabled.',
     ],
   },
   {
     heading: 'How we use information',
     body: ['We use personal information only for legitimate business purposes, including:'],
-    list: ['Responding to enquiries and demo requests.', 'Evaluating job applications.', 'Improving our website and services.', 'Meeting legal and regulatory obligations.'],
+    list: ['Responding to enquiries and demo requests.', 'Improving our website and services.', 'Meeting legal and regulatory obligations.'],
   },
   { heading: 'Cookies and analytics', body: ['If analytics tools (such as Google Analytics or Meta Pixel) are enabled, they may use cookies to understand how visitors use the website. Where required by law, we will ask for your consent before setting non-essential cookies.'] },
   { heading: 'Sharing information', body: ['We do not sell personal information. We may share it with service providers who help us operate the website and our business (for example, hosting, email or CRM providers), under appropriate confidentiality obligations, or where required by law.'] },

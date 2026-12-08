@@ -63,7 +63,7 @@ export default function Footer() {
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
             <Column title="Company" links={[
-              { label: 'About Us', to: '/#about' }, { label: 'Portfolio', to: '/#portfolio' }, { label: 'Careers', to: '/#careers' },
+              { label: 'About Us', to: '/#about' }, { label: 'Portfolio', to: '/#portfolio' },
               { label: 'Insights', to: '/#insights' }, { label: 'Contact', to: '/#contact' },
             ]} />
             <Column title="Services" links={[...featuredServices.map((s) => ({ label: s.homeTitle ?? s.title, to: `/services/${s.slug}` })), { label: 'All services', to: '/#services' }]} />

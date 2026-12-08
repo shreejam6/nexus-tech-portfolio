@@ -20,10 +20,9 @@ export const site = {
 
   contact: {
     email: 'admin@nexus-tech.co.in',
-    careersEmail: 'admin@nexus-tech.co.in',
     phones: [
-      { name: 'Shreekrishna Jamnkhadikar', display: '+91 91689 46655', href: '+919168946655' },
-      { name: 'Tanmay Deshpande', display: '+91 86686 47605', href: '+918668647605' },
+      { name: 'Sales', display: '+91 91689 46655', href: '+919168946655' },
+      { name: 'Tech', display: '+91 86686 47605', href: '+918668647605' },
     ],
     address: ['Pune, Maharashtra'],
     hours: 'Monday – Friday, business hours', // PLACEHOLDER

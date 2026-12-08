@@ -60,7 +60,7 @@ export default function Contact() {
       {/* Closing statement flows straight into the form */}
       <SectionHeading
         align="center"
-        eyebrow="10 · Contact"
+        eyebrow="09 · Contact"
         title="Have an Idea? Let's Build It."
         description="Tell us a little about your business and what you need. We'll come back with a clear next step."
       />

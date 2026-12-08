@@ -11,8 +11,6 @@ export const config = {
   web3formsKey: env.VITE_WEB3FORMS_KEY || '',
   /** Or: your own endpoint that accepts JSON enquiries (Express API, NEXCRM, etc.). */
   leadEndpoint: env.VITE_LEAD_ENDPOINT || '',
-  /** Endpoint that accepts multipart job applications (with resume). */
-  careersEndpoint: env.VITE_CAREERS_ENDPOINT || '',
   /** WhatsApp number in international format, digits only, e.g. 919800000000. */
   whatsappNumber: (env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
   /** Google Analytics 4 measurement ID, e.g. G-XXXXXXX. */
@@ -23,7 +21,6 @@ export const config = {
 
 export const integrations = {
   leads: Boolean(config.web3formsKey || config.leadEndpoint),
-  careers: Boolean(config.careersEndpoint),
   whatsapp: Boolean(config.whatsappNumber),
 }
 

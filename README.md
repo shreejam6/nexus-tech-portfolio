@@ -24,12 +24,12 @@ src/
     ui/            Section, Modal, Glow, FilterChips, Reveal, Badge, FormField, FormStatus, LegalPage…
     visuals/       NexusVisual (hero), CRMMockup (illustrative NEXCRM UI), ProjectVisual
     icons/         Icon registry (data references icons by name), brand SVG icons
-  data/            site, services, industries, products, projects, posts, careers, navigation
+  data/            site, services, industries, products, projects, posts, navigation
   hooks/           useSEO (per-page meta/OG/canonical), useForm (validation state)
   lib/             leads (form submission layer), validation, analytics
   layouts/         MainLayout (nav, footer, scroll handling, error boundary, page analytics)
   sections/        The single page, top to bottom: Hero, About, Services, Solutions, Products,
-                   WhyUs (+ Process), Work, Insights, Careers, Contact
+                   WhyUs (+ Process), Work, Insights, Contact
   pages/           Home (assembles the sections), PrivacyPolicy, Terms, NotFound
   config.js        Reads VITE_* environment variables for integrations
 ```
@@ -54,14 +54,13 @@ highlights the section in view.
 | `/#why-us`, `/#process` | Why Nexus Tech, How we work |
 | `/#portfolio` | Portfolio (case studies open in a dialog) |
 | `/#insights` | Insights (articles open in a dialog) |
-| `/#careers` | Careers (application form opens in a dialog) |
 | `/#contact` | Contact |
 
 Contact pre-fill: `/?service=<slug>#contact`, `/?industry=<name>#contact`, `/?enquiry=demo&product=nexcrm#contact`.
 
 Separate URLs remain only for `/privacy-policy`, `/terms` and the custom 404. Old multi-page URLs
 (`/about`, `/services/:slug`, `/solutions/:slug`, `/products/nexcrm`, `/portfolio/...`, `/blog/...`,
-`/contact`, `/careers`) redirect to the matching section.
+`/contact`) redirect to the matching section.
 
 ## Colour palette & motion
 
@@ -93,7 +92,6 @@ Copy `.env.example` to `.env`:
 | Variable | Effect |
 | --- | --- |
 | `VITE_LEAD_ENDPOINT` | Contact, project and demo forms POST JSON here (see `src/lib/leads.js` → `toLeadPayload`). Point at your Express API / NEXCRM lead-capture endpoint or a form service. |
-| `VITE_CAREERS_ENDPOINT` | Career applications POST `multipart/form-data` (with `resume` file). |
 | `VITE_WHATSAPP_NUMBER` | Enables the floating WhatsApp button, the Contact page WhatsApp CTA and footer icon. |
 | `VITE_GA_MEASUREMENT_ID` / `VITE_META_PIXEL_ID` | Loads GA4 / Meta Pixel; page views are tracked on route change, `generate_lead` on successful enquiries. Add cookie consent where required. |
 | `SITE_URL` | Domain used in `sitemap.xml` / `robots.txt` (defaults to `src/data/site.js`). |
@@ -106,12 +104,11 @@ offer an "Open in email app" / "Copy details" fallback. No fake success messages
 - [ ] `src/data/site.js` — domain, legal name, email, phone, address, hours, LinkedIn/Instagram URLs
 - [ ] `index.html` — canonical/OG URLs, JSON-LD, Google Search Console verification tag
 - [ ] `public/images/og-image.svg` — export a 1200×630 **PNG** (most social networks do not render SVG previews) and update `useSEO` default + `index.html`
-- [ ] `.env` — lead endpoint, careers endpoint, WhatsApp number, analytics IDs
+- [ ] `.env` — lead endpoint, WhatsApp number, analytics IDs
 - [ ] `src/data/navigation.js` — budget ranges/currency for the enquiry form
 - [ ] NEXCRM screenshots — replace `CRMMockup` (labelled "Illustrative mockup · sample data") with real images in `public/images/products/`
 - [ ] Portfolio — add real client projects (`type: 'client'`) only with permission; add `results` only when verified
 - [ ] Blog — review drafts, set `status: 'published'` and `publishedAt` (drafts are `noindex` and excluded from the sitemap)
-- [ ] Careers — add real roles to `openings` in `src/data/careers.js`
 - [ ] Privacy Policy & Terms — have them reviewed by a legal professional and set the "last updated" date
 
 ## Deployment
