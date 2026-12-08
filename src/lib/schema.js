@@ -29,6 +29,12 @@ export function organizationSchema() {
       addressCountry: 'IN',
     },
     areaServed: { '@type': 'City', name: 'Pune' },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
     sameAs: [site.social.linkedin, site.social.instagram].filter(Boolean),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

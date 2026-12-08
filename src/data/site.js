@@ -25,7 +25,7 @@ export const site = {
       { name: 'Tech', display: '+91 86686 47605', href: '+918668647605' },
     ],
     address: ['Pune, Maharashtra'],
-    hours: 'Monday – Friday, business hours', // PLACEHOLDER
+    hours: '24/7 — all days of the week',
   },
 
   social: {
