@@ -53,7 +53,10 @@ export default function ServiceCard({ service, onNavigate }) {
 
       <motion.div variants={item} className="mt-9 flex flex-col gap-4 border-t border-white/[0.07] pt-7 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-slate-400">Have a project like this in mind?</p>
-        <Button to={`/?service=${service.slug}#contact`} onClick={onNavigate} arrow>Discuss this project</Button>
+        <div className="flex flex-wrap gap-3">
+          <Button to={`/services/${service.slug}`} onClick={onNavigate} variant="outline">Full details</Button>
+          <Button to={`/?service=${service.slug}#contact`} onClick={onNavigate} arrow>Discuss this project</Button>
+        </div>
       </motion.div>
     </motion.article>
   )

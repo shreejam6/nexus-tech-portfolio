@@ -1,0 +1,82 @@
+/**
+ * schema.org structured data (JSON-LD) that helps Google understand the
+ * business and each service page. Plain data — used by the build-time
+ * pre-render script (scripts/prerender.mjs).
+ */
+import { site } from '../data/site.js'
+import { homeSeo, servicePages } from '../data/seo.js'
+
+const ORG_ID = `${site.url}/#organization`
+
+export function organizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': ORG_ID,
+    name: site.name,
+    slogan: site.tagline,
+    description: homeSeo.description,
+    url: `${site.url}/`,
+    logo: `${site.url}/logo/nexus-tech-logo-4k.png`,
+    image: `${site.url}/images/og-image.png`,
+    email: site.contact.email,
+    telephone: site.contact.phones.map((p) => p.href),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Pune',
+      addressRegion: 'Maharashtra',
+      addressCountry: 'IN',
+    },
+    areaServed: { '@type': 'City', name: 'Pune' },
+    sameAs: [site.social.linkedin, site.social.instagram].filter(Boolean),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Software development services',
+      itemListElement: servicePages.map((p) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: p.name, url: `${site.url}${p.path}` },
+      })),
+    },
+  }
+}
+
+export function servicePageSchema(page) {
+  const url = `${site.url}${page.path}`
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: page.name,
+      serviceType: page.name,
+      description: page.description,
+      url,
+      areaServed: { '@type': 'City', name: 'Pune' },
+      provider: {
+        '@type': 'ProfessionalService',
+        '@id': ORG_ID,
+        name: site.name,
+        url: `${site.url}/`,
+        telephone: site.contact.phones[0]?.href,
+        address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/#services` },
+        { '@type': 'ListItem', position: 3, name: page.name, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: page.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ]
+}

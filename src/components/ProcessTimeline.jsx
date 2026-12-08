@@ -2,15 +2,8 @@ import { useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import Icon from './icons/Icon'
 import { panel } from './ui/styles'
+import { processSteps } from '../data/process'
 
-const processSteps = [
-  { icon: 'Compass', title: 'Discover', text: 'Understand the business, goals and challenges.' },
-  { icon: 'ListChecks', title: 'Plan', text: 'Define requirements, features and development strategy.' },
-  { icon: 'PenTool', title: 'Design', text: 'Create intuitive UI/UX and system architecture.' },
-  { icon: 'CodeXml', title: 'Develop', text: 'Build and integrate the required solution.' },
-  { icon: 'ShieldCheck', title: 'Test & Deploy', text: 'Perform testing, quality assurance and deployment.' },
-  { icon: 'Rocket', title: 'Support & Scale', text: 'Maintain, improve and expand the solution.' },
-]
 
 /**
  * Vertical timeline whose glowing line fills as the visitor scrolls,

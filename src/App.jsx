@@ -4,10 +4,12 @@ import { MotionConfig } from 'framer-motion'
 import MainLayout from './layouts/MainLayout'
 import Home from './pages/Home'
 
-// The whole website lives on one page (Home). Only legal pages and 404 are separate.
+// The website lives on one page (Home). Separate pages: one search landing page per
+// service (/services/<slug>), the legal pages and 404.
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const Terms = lazy(() => import('./pages/Terms'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const ServicePage = lazy(() => import('./pages/ServicePage'))
 
 /** Old multi-page URLs keep working: they redirect to the matching section. */
 function ToSection({ id, prefix }) {
@@ -17,7 +19,7 @@ function ToSection({ id, prefix }) {
 
 const legacy = [
   ['about', 'about'],
-  ['services', 'services'], ['services/:slug', 'services', 'service-'],
+  ['services', 'services'],
   ['solutions', 'solutions'], ['solutions/:slug', 'solutions', 'solution-'],
   ['products', 'products'], ['products/:slug', 'products'],
   ['portfolio', 'portfolio'], ['portfolio/:slug', 'portfolio'],
@@ -32,6 +34,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: 'privacy-policy', element: <PrivacyPolicy /> },
       { path: 'terms', element: <Terms /> },
+      { path: 'services/:slug', element: <ServicePage /> },
       ...legacy,
       { path: '*', element: <NotFound /> },
     ],

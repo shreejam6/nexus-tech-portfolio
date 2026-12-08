@@ -5,13 +5,15 @@
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { site } from '../src/data/site.js'
+import { servicePages } from '../src/data/seo.js'
 
 const base = (process.env.SITE_URL || site.url).replace(/\/$/, '')
 const today = new Date().toISOString().slice(0, 10)
 
-// Single-page site: every section lives on '/', so only real URLs are listed.
+// Home (all sections), one landing page per service, and the legal pages.
 const routes = [
   ['/', '1.0'],
+  ...servicePages.map((p) => [p.path, '0.8']),
   ['/privacy-policy', '0.2'],
   ['/terms', '0.2'],
 ]

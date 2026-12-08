@@ -26,9 +26,9 @@ function setLink(rel, href) {
  * For best indexing of a client-rendered SPA, consider pre-rendering
  * (e.g. vite-plugin-prerender) when deploying — see README.
  */
-export function useSEO({ title, description = site.description, path, image = '/images/og-image.svg', type = 'website', noindex = false }) {
+export function useSEO({ title, fullTitle: exactTitle, description = site.description, path, image = '/images/og-image.png', type = 'website', noindex = false }) {
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — We Build What's Next`
+    const fullTitle = exactTitle ?? (title ? `${title} | ${site.name}` : `${site.name} — We Build What's Next`)
     const url = `${site.url}${path ?? window.location.pathname}`
     const imageUrl = image.startsWith('http') ? image : `${site.url}${image}`
 
@@ -44,5 +44,5 @@ export function useSEO({ title, description = site.description, path, image = '/
     setMeta('name', 'twitter:title', fullTitle)
     setMeta('name', 'twitter:description', description)
     setMeta('name', 'twitter:image', imageUrl)
-  }, [title, description, path, image, type, noindex])
+  }, [title, exactTitle, description, path, image, type, noindex])
 }

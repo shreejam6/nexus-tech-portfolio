@@ -9,18 +9,14 @@ import Insights from '../sections/Insights'
 import Careers from '../sections/Careers'
 import Contact from '../sections/Contact'
 import { useSEO } from '../hooks/useSEO'
+import { homeSeo } from '../data/seo'
 
 /**
  * The whole Nexus Tech website as one continuous page. Every section sits
  * on the same dark canvas, so scrolling flows without visible breaks.
  */
 export default function Home() {
-  useSEO({
-    title: null,
-    description:
-      'Nexus Tech builds custom software, CRM systems, business automation, API integrations and analytics for growing businesses — and NEXCRM, a CRM for real estate. We Build What’s Next.',
-    path: '/',
-  })
+  useSEO({ fullTitle: homeSeo.title, description: homeSeo.description, path: '/' })
   return (
     <>
       <Hero />

@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.nexus-tech.co.in/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/custom-software-development</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/crm-development</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/website-development</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/web-application-development</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/mobile-application-development</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/business-process-automation</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/api-integrations</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/ui-ux-design</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/data-analytics</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/dashboard-development</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/shopify-development</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/meta-integrations</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.nexus-tech.co.in/services/chatbot-development</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.nexus-tech.co.in/privacy-policy</loc><lastmod>2026-12-08</lastmod><priority>0.2</priority></url>
   <url><loc>https://www.nexus-tech.co.in/terms</loc><lastmod>2026-12-08</lastmod><priority>0.2</priority></url>
 </urlset>

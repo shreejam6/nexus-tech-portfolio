@@ -84,8 +84,9 @@ export default function Products() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto pt-6">
-                    <Button to={`/?service=${s.slug}#contact`} variant="outline" size="sm" arrow>Discuss this</Button>
+                  <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                    <Button to={`/services/${s.slug}`} variant="outline" size="sm">Learn more</Button>
+                    <Button to={`/?service=${s.slug}#contact`} size="sm" arrow>Discuss this</Button>
                   </div>
                 </Tilt>
               </StaggerItem>

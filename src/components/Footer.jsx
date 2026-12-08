@@ -66,9 +66,9 @@ export default function Footer() {
               { label: 'About Us', to: '/#about' }, { label: 'Portfolio', to: '/#portfolio' }, { label: 'Careers', to: '/#careers' },
               { label: 'Insights', to: '/#insights' }, { label: 'Contact', to: '/#contact' },
             ]} />
-            <Column title="Services" links={[...featuredServices.map((s) => ({ label: s.homeTitle ?? s.title, to: `/#service-${s.slug}` })), { label: 'All services', to: '/#services' }]} />
+            <Column title="Services" links={[...featuredServices.map((s) => ({ label: s.homeTitle ?? s.title, to: `/services/${s.slug}` })), { label: 'All services', to: '/#services' }]} />
             <Column title="Industries" links={industries.map((i) => ({ label: i.title, to: `/#solution-${i.slug}` }))} />
-            <Column title="Products" links={[...products.map((p) => ({ label: p.name, to: `/#${p.slug}` })), ...productSolutions.map((x) => ({ label: x.short, to: `/#product-${x.slug}` })), { label: 'Request a demo', to: '/?enquiry=demo#contact' }]} />
+            <Column title="Products" links={[...products.map((p) => ({ label: p.name, to: `/#${p.slug}` })), ...productSolutions.map((x) => ({ label: x.short, to: `/services/${x.slug}` })), { label: 'Request a demo', to: '/?enquiry=demo#contact' }]} />
           </div>
         </div>
 
