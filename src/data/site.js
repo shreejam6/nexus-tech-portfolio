@@ -29,7 +29,7 @@ export const site = {
   },
 
   social: {
-    linkedin: 'https://www.linkedin.com/in/nexus-tech-b42a93454',
+    linkedin: 'https://www.linkedin.com/company/nexus-tech-pune/',
     instagram: '', // add the Instagram page URL here to show the icon in the footer
   },
 }
