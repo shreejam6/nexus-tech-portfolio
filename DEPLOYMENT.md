@@ -26,7 +26,7 @@ Then run:
 npm run build
 ```
 
-The domain `https://nexus-tech.co.in` is already set for canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt`.
+The domain `https://www.nexus-tech.co.in` is already set for canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt`.
 
 ---
 
@@ -68,7 +68,7 @@ git push -u origin main
 ### 3. Add your domain in Vercel
 
 1. Open the project → **Settings → Domains**.
-2. Add `nexus-tech.co.in` and choose the option that also adds `www.nexus-tech.co.in`, with **www redirecting to nexus-tech.co.in**.
+2. Add `nexus-tech.co.in` and choose the option that also adds `www.nexus-tech.co.in`, with **nexus-tech.co.in redirecting to www.nexus-tech.co.in**.
 3. Vercel then shows the DNS records it needs. Keep this page open.
 
 The records usually look like this:
@@ -97,7 +97,7 @@ If Vercel shows different values for your project, use **Vercel's values**.
 - DNS usually updates within 10–60 minutes, and can take up to 48 hours.
 - In Vercel → **Settings → Domains**, both domains turn green with "Valid Configuration".
 - Vercel issues the free HTTPS certificate automatically.
-- Then open https://nexus-tech.co.in 🎉
+- Then open https://www.nexus-tech.co.in 🎉
 
 ### 6. Updating the site later
 
@@ -146,7 +146,7 @@ Only use this if you buy a GoDaddy **Web Hosting (cPanel)** plan. The WordPress 
 The included `.htaccess` does three things:
 
 - forces HTTPS
-- redirects `www` to the bare domain
+- redirects the bare domain to `www`
 - sends every page to `index.html`, so links like `/privacy-policy` work on refresh
 
 To update the site, build again and re-upload the contents of `dist/`.
@@ -173,5 +173,5 @@ The careers form works the same way: the applicant attaches their resume in thei
 - **Google Search Console** (https://search.google.com/search-console):
   1. Add `nexus-tech.co.in`.
   2. Verify it with the TXT record Google gives you (add it in GoDaddy DNS).
-  3. Submit `https://nexus-tech.co.in/sitemap.xml`.
+  3. Submit `https://www.nexus-tech.co.in/sitemap.xml`.
 - **Business email**: set up `admin@nexus-tech.co.in` through GoDaddy Email, Google Workspace or Zoho Mail. Each provider gives you MX records to add in GoDaddy DNS.

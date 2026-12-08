@@ -16,7 +16,7 @@ export const site = {
     'Nexus Tech is a technology and software development company helping businesses innovate, automate and grow through custom software, CRM systems, automation, integrations and data analytics.',
 
   // Production domain (also used for canonical URLs and sitemap.xml)
-  url: 'https://nexus-tech.co.in',
+  url: 'https://www.nexus-tech.co.in',
 
   contact: {
     email: 'admin@nexus-tech.co.in',
