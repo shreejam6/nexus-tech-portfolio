@@ -77,7 +77,7 @@ function FeaturedProject({ project, onOpen, index }) {
             <ProjectTypeBadge type={project.type} />
             <span className="text-xs font-medium text-slate-400">{project.category} · {project.industry}</span>
           </div>
-          <h3 className="mt-4 text-xl font-bold text-white sm:text-2xl">{project.title}</h3>
+          <h3 className="mt-4 text-xl font-bold text-white">{project.title}</h3>
           <p className="mt-2 flex-1 text-[15px] leading-relaxed text-slate-300">{project.summary}</p>
           <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
             {project.technologies.map((t) => (
@@ -118,7 +118,7 @@ export default function Work() {
         description="Real projects we have delivered, with demo videos, followed by our own products and concept demonstrations — each clearly labelled."
       />
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {featured.map((p, i) => <FeaturedProject key={p.slug} project={p} onOpen={setOpen} index={i} />)}
       </div>
 

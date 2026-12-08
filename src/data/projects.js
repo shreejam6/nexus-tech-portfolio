@@ -8,7 +8,7 @@
  *
  * `results` must only contain verified outcomes. Leave it empty otherwise.
  * `visual` selects an illustrative preview (see components/visuals/ProjectVisual.jsx).
- * `video` (optional) is a real demo recording: { src, poster, duration, uploaded }. Entries
+ * `video` (optional) is a real demo recording: { src, webm?, poster, duration, uploaded }. Entries
  * with a video are shown as featured work at the top of the portfolio.
  */
 export const projectTypes = {
@@ -20,24 +20,6 @@ export const projectTypes = {
 export const projectCategories = ['CRM Development', 'Custom Software', 'Website Development', 'Business Automation', 'Analytics & Dashboards', 'Brand & Company Profile']
 
 export const projects = [
-  {
-    slug: 'oam-billing-software',
-    title: 'OAM Billing Software',
-    type: 'client',
-    category: 'Custom Software',
-    industry: 'Printing & Publishing',
-    visual: 'automation',
-    video: { src: '/work/oam-billing-demo.mp4', poster: '/work/oam-billing-poster.jpg', duration: '1:41', uploaded: '2026-12-08' },
-    summary: 'Billing software for OAM Enterprises, a print shop in Pune: delivery challans, GST invoices, payments, inventory and monthly profit in one workspace.',
-    overview:
-      'Billing software built for OAM Enterprises, a print shop in Pune. It follows how a print desk works: from the moment printed books leave the store, to the GST invoice, to the payment arriving. The demo video uses sample names and figures.',
-    challenge:
-      'A busy print shop handles many small dispatches, each with its own pages, colour and per-page rates. Recording deliveries, raising GST invoices, following up part payments and knowing the month’s profit by hand is slow and easy to get wrong.',
-    solution:
-      'A dashboard of billing activity and pending collections; a job and product catalogue that stores each book’s pages, colour and per-page rates once; delivery challans that fill in rates automatically; one-click conversion of a challan into a print-ready GST invoice with CGST/SGST or IGST and the amount in words; payment recording against each invoice; plus inventory, expenses and monthly profit.',
-    technologies: ['Web application', 'GST invoicing', 'PDF invoices', 'Dashboard & reports'],
-    results: [],
-  },
   {
     slug: 'ghanatva-legtech-company-profile',
     title: 'Ghanatva LegTech — Company Profile',
@@ -63,16 +45,35 @@ export const projects = [
     category: 'CRM Development',
     industry: 'Real Estate',
     visual: 'crm',
+    video: { src: '/work/nexcrm-demo.mp4', webm: '/work/nexcrm-demo.webm', poster: '/work/nexcrm-poster.jpg', duration: '2:50', uploaded: '2026-12-08' },
     summary: 'Our own CRM product for real estate businesses, covering leads, customers, properties, pipelines, follow-ups and site visits.',
     overview:
       'NEXCRM is Nexus Tech’s first software product: a CRM built specifically for real estate sales teams, bringing leads, customers, properties and the sales pipeline into one platform.',
     challenge:
       'Real estate teams commonly manage enquiries, follow-ups and site visits across spreadsheets, notebooks and personal phones. That makes it hard to respond quickly, follow up consistently and give management an accurate picture of the pipeline.',
     solution:
-      'A focused real estate CRM with lead and customer management, property management, a stage-based sales pipeline, follow-up and activity tracking, site visit management, communication records, team management and business analytics.',
+      'One platform with a client master that checks the mobile number for existing clients before a new enquiry is recorded; an enquiry manager where every enquiry gets its own code; a lead workflow from pre-sales to team leader to sales; follow-ups and site visits; a Client 360 view with enquiries, bookings, leases and history; builders, projects, inventory, bookings and commissions; rental management with leases, rent collection and owner payouts; and a live business overview. Each company works in its own secure workspace.',
     technologies: ['React', 'Node.js', 'REST APIs', 'Relational database'],
     results: [],
     link: '/products/nexcrm',
+  },
+  {
+    slug: 'oam-billing-software',
+    title: 'OAM Billing Software',
+    type: 'client',
+    category: 'Custom Software',
+    industry: 'Printing & Publishing',
+    visual: 'automation',
+    video: { src: '/work/oam-billing-demo.mp4', poster: '/work/oam-billing-poster.jpg', duration: '1:41', uploaded: '2026-12-08' },
+    summary: 'Billing software for OAM Enterprises, a print shop in Pune: delivery challans, GST invoices, payments, inventory and monthly profit in one workspace.',
+    overview:
+      'Billing software built for OAM Enterprises, a print shop in Pune. It follows how a print desk works: from the moment printed books leave the store, to the GST invoice, to the payment arriving. The demo video uses sample names and figures.',
+    challenge:
+      'A busy print shop handles many small dispatches, each with its own pages, colour and per-page rates. Recording deliveries, raising GST invoices, following up part payments and knowing the month’s profit by hand is slow and easy to get wrong.',
+    solution:
+      'A dashboard of billing activity and pending collections; a job and product catalogue that stores each book’s pages, colour and per-page rates once; delivery challans that fill in rates automatically; one-click conversion of a challan into a print-ready GST invoice with CGST/SGST or IGST and the amount in words; payment recording against each invoice; plus inventory, expenses and monthly profit.',
+    technologies: ['Web application', 'GST invoicing', 'PDF invoices', 'Dashboard & reports'],
+    results: [],
   },
   {
     slug: 'nexus-tech-corporate-website',

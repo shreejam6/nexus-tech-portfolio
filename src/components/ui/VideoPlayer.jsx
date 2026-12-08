@@ -5,7 +5,7 @@ import { Play } from 'lucide-react'
  * Click-to-play video. Only the poster image loads with the page; the video
  * file is fetched when the visitor presses play, so the page stays fast.
  */
-export default function VideoPlayer({ src, poster, title, duration, className = '' }) {
+export default function VideoPlayer({ src, webm, poster, title, duration, className = '' }) {
   const [playing, setPlaying] = useState(false)
 
   return (
@@ -13,7 +13,6 @@ export default function VideoPlayer({ src, poster, title, duration, className = 
       {playing ? (
         <video
           className="absolute inset-0 h-full w-full object-contain"
-          src={src}
           poster={poster}
           controls
           autoPlay
@@ -21,7 +20,10 @@ export default function VideoPlayer({ src, poster, title, duration, className = 
           playsInline
           preload="auto"
           aria-label={`${title} demo video`}
-        />
+        >
+          {webm && <source src={webm} type="video/webm" />}
+          <source src={src} type="video/mp4" />
+        </video>
       ) : (
         <button
           type="button"
