@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Tilt } from '../components/fx/Motion'
-import { Info } from 'lucide-react'
+import { ArrowRight, Info } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import ProjectCard from '../components/ProjectCard'
 import Button from '../components/Button'
@@ -12,6 +12,7 @@ import Glow from '../components/ui/Glow'
 import FilterChips from '../components/ui/FilterChips'
 import { ProjectTypeBadge } from '../components/ui/Badge'
 import ProjectVisual from '../components/visuals/ProjectVisual'
+import VideoPlayer from '../components/ui/VideoPlayer'
 import { projectCategories, projects, projectTypes } from '../data/projects'
 
 function CaseStudy({ project, onClose }) {
@@ -28,8 +29,14 @@ function CaseStudy({ project, onClose }) {
           This is a concept demonstration. It shows how Nexus Tech would approach this problem and is not a client engagement.
         </p>
       )}
-      <ProjectVisual visual={project.visual} className="aspect-[16/9] rounded-xl" />
-      <p className="-mt-5 text-xs text-slate-500">Illustrative visual — real screenshots will be added when available.</p>
+      {project.video ? (
+        <VideoPlayer {...project.video} title={project.title} className="aspect-[16/9] rounded-xl border border-white/10" />
+      ) : (
+        <>
+          <ProjectVisual visual={project.visual} className="aspect-[16/9] rounded-xl" />
+          <p className="-mt-5 text-xs text-slate-500">Illustrative visual — real screenshots will be added when available.</p>
+        </>
+      )}
       {[
         ['Project overview', project.overview],
         ['Business challenge', project.challenge],
@@ -60,12 +67,47 @@ function CaseStudy({ project, onClose }) {
   )
 }
 
+function FeaturedProject({ project, onOpen, index }) {
+  return (
+    <Reveal delay={0.08 * index} className="h-full">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-edge bg-ink-2/85 transition-colors duration-500 hover:border-white/20">
+        <VideoPlayer {...project.video} title={project.title} className="aspect-[16/9] border-b border-white/8" />
+        <div className="flex flex-1 flex-col p-6 sm:p-7">
+          <div className="flex flex-wrap items-center gap-2">
+            <ProjectTypeBadge type={project.type} />
+            <span className="text-xs font-medium text-slate-400">{project.category} · {project.industry}</span>
+          </div>
+          <h3 className="mt-4 text-xl font-bold text-white sm:text-2xl">{project.title}</h3>
+          <p className="mt-2 flex-1 text-[15px] leading-relaxed text-slate-300">{project.summary}</p>
+          <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
+            {project.technologies.map((t) => (
+              <li key={t} className="rounded border border-white/10 px-2 py-0.5 text-xs text-slate-400">{t}</li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={() => onOpen(project)}
+            aria-haspopup="dialog"
+            className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-sky transition-colors hover:text-white"
+          >
+            View case study <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </button>
+        </div>
+      </article>
+    </Reveal>
+  )
+}
+
+const featured = projects.filter((p) => p.video)
+const others = projects.filter((p) => !p.video)
+const otherCategories = projectCategories.filter((c) => others.some((p) => p.category === c))
+
 export default function Work() {
   const [cat, setCat] = useState('All')
   const [open, setOpen] = useState(null)
   const close = useCallback(() => setOpen(null), [])
-  const list = useMemo(() => (cat === 'All' ? projects : projects.filter((p) => p.category === cat)), [cat])
-  const counts = useMemo(() => ({ All: projects.length, ...Object.fromEntries(projectCategories.map((c) => [c, projects.filter((p) => p.category === c).length])) }), [])
+  const list = useMemo(() => (cat === 'All' ? others : others.filter((p) => p.category === cat)), [cat])
+  const counts = useMemo(() => ({ All: others.length, ...Object.fromEntries(otherCategories.map((c) => [c, others.filter((p) => p.category === c).length])) }), [])
 
   return (
     <Section id="portfolio">
@@ -73,11 +115,20 @@ export default function Work() {
       <SectionHeading
         eyebrow="07 · Our Work"
         title="Turning Ideas Into Digital Reality."
-        description="Our own products and concept demonstrations — each clearly labelled. Client case studies will be added as projects are completed and approved."
+        description="Real projects we have delivered, with demo videos, followed by our own products and concept demonstrations — each clearly labelled."
       />
 
-      <Reveal className="mt-12 flex flex-col gap-4">
-        <FilterChips label="Filter projects by category" options={['All', ...projectCategories]} value={cat} onChange={setCat} counts={counts} />
+      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        {featured.map((p, i) => <FeaturedProject key={p.slug} project={p} onOpen={setOpen} index={i} />)}
+      </div>
+
+      <Reveal className="mt-20">
+        <h3 className="font-display text-2xl font-bold text-white">Products &amp; concept work</h3>
+        <p className="mt-2 max-w-2xl text-slate-400">Our own products, plus concept demonstrations that show how we would approach common business problems.</p>
+      </Reveal>
+
+      <Reveal className="mt-8 flex flex-col gap-4">
+        <FilterChips label="Filter projects by category" options={['All', ...otherCategories]} value={cat} onChange={setCat} counts={counts} />
         <ul className="flex flex-wrap items-center gap-2" aria-label="Label legend">
           <li className="mr-1 text-xs text-slate-500">Labels:</li>
           {Object.keys(projectTypes).map((k) => <li key={k}><ProjectTypeBadge type={k} /></li>)}

@@ -5,6 +5,7 @@
  */
 import { site } from '../data/site.js'
 import { homeSeo, servicePages } from '../data/seo.js'
+import { projects } from '../data/projects.js'
 
 const ORG_ID = `${site.url}/#organization`
 
@@ -79,4 +80,24 @@ export function servicePageSchema(page) {
       })),
     },
   ]
+}
+
+/** VideoObject entries for portfolio projects that have a demo video. */
+export function projectVideoSchemas() {
+  return projects
+    .filter((p) => p.video)
+    .map((p) => {
+      const [m, sec] = p.video.duration.split(':').map(Number)
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: `${p.title} — demo by ${site.name}`,
+        description: p.summary,
+        thumbnailUrl: `${site.url}${p.video.poster}`,
+        contentUrl: `${site.url}${p.video.src}`,
+        uploadDate: p.video.uploaded,
+        duration: `PT${m}M${sec}S`,
+        publisher: { '@id': ORG_ID },
+      }
+    })
 }

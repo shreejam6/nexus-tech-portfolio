@@ -8,6 +8,8 @@
  *
  * `results` must only contain verified outcomes. Leave it empty otherwise.
  * `visual` selects an illustrative preview (see components/visuals/ProjectVisual.jsx).
+ * `video` (optional) is a real demo recording: { src, poster, duration, uploaded }. Entries
+ * with a video are shown as featured work at the top of the portfolio.
  */
 export const projectTypes = {
   client: { label: 'Client project', description: 'Completed for a client.' },
@@ -15,9 +17,45 @@ export const projectTypes = {
   concept: { label: 'Concept demonstration', description: 'Illustrates our approach — not a client engagement.' },
 }
 
-export const projectCategories = ['CRM Development', 'Custom Software', 'Website Development', 'Business Automation', 'Analytics & Dashboards']
+export const projectCategories = ['CRM Development', 'Custom Software', 'Website Development', 'Business Automation', 'Analytics & Dashboards', 'Brand & Company Profile']
 
 export const projects = [
+  {
+    slug: 'oam-billing-software',
+    title: 'OAM Billing Software',
+    type: 'client',
+    category: 'Custom Software',
+    industry: 'Printing & Publishing',
+    visual: 'automation',
+    video: { src: '/work/oam-billing-demo.mp4', poster: '/work/oam-billing-poster.jpg', duration: '1:41', uploaded: '2026-12-08' },
+    summary: 'Billing software for OAM Enterprises, a print shop in Pune: delivery challans, GST invoices, payments, inventory and monthly profit in one workspace.',
+    overview:
+      'Billing software built for OAM Enterprises, a print shop in Pune. It follows how a print desk works: from the moment printed books leave the store, to the GST invoice, to the payment arriving. The demo video uses sample names and figures.',
+    challenge:
+      'A busy print shop handles many small dispatches, each with its own pages, colour and per-page rates. Recording deliveries, raising GST invoices, following up part payments and knowing the month’s profit by hand is slow and easy to get wrong.',
+    solution:
+      'A dashboard of billing activity and pending collections; a job and product catalogue that stores each book’s pages, colour and per-page rates once; delivery challans that fill in rates automatically; one-click conversion of a challan into a print-ready GST invoice with CGST/SGST or IGST and the amount in words; payment recording against each invoice; plus inventory, expenses and monthly profit.',
+    technologies: ['Web application', 'GST invoicing', 'PDF invoices', 'Dashboard & reports'],
+    results: [],
+  },
+  {
+    slug: 'ghanatva-legtech-company-profile',
+    title: 'Ghanatva LegTech — Company Profile',
+    type: 'client',
+    category: 'Brand & Company Profile',
+    industry: 'Legal Services',
+    visual: 'website',
+    video: { src: '/work/ghanatva-legtech-demo.mp4', poster: '/work/ghanatva-legtech-poster.jpg', duration: '1:05', uploaded: '2026-12-08' },
+    summary: 'An animated digital company profile for Ghanatva LegTech Pvt. Ltd., a Pune legal firm serving banks, financial institutions, corporates and real estate.',
+    overview:
+      'Ghanatva LegTech provides corporate, banking and regulatory legal services. We created a premium, animated company profile that introduces the firm, its practice areas and its leadership in about a minute.',
+    challenge:
+      'The firm’s work spans banking and recovery, litigation, property due diligence and insolvency. Explaining that breadth clearly and credibly to banks, NBFCs and corporate clients in a short format is the challenge.',
+    solution:
+      'A refined dark-green and gold visual identity with a structured story: who the firm serves, its core, compliance and specialised services, legal support across the loan lifecycle, why clients choose them, leadership, key associations and contact details.',
+    technologies: ['Brand design', 'Motion design', 'Typography & layout'],
+    results: [],
+  },
   {
     slug: 'nexcrm-real-estate-crm',
     title: 'NEXCRM — Real Estate CRM',
