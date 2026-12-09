@@ -8,6 +8,7 @@ import { iconTile, label, panel, panelHover } from '../components/ui/styles'
 import Glow from '../components/ui/Glow'
 import Icon from '../components/icons/Icon'
 import { site } from '../data/site'
+import { LinkedInIcon } from '../components/icons/SocialIcons'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -25,6 +26,39 @@ const values = [
   { icon: 'Compass', title: 'Continuous Learning', text: 'We keep pace with technology, deliberately.' },
   { icon: 'Handshake', title: 'Collaboration', text: 'An extension of your team, not a distant vendor.' },
 ]
+
+const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('')
+
+function FounderCard({ founder }) {
+  return (
+    <div className={`group flex h-full flex-col p-7 sm:p-8 ${panel} ${panelHover}`}>
+      <div className="flex items-center gap-5">
+        {founder.photo ? (
+          <img src={founder.photo} alt={founder.name} width="96" height="96" loading="lazy" decoding="async"
+            className="h-24 w-24 shrink-0 rounded-2xl bg-ink-2 object-cover ring-1 ring-white/10" />
+        ) : (
+          <span aria-hidden="true"
+            className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-sky/70 font-display text-2xl font-bold text-white ring-1 ring-white/10">
+            {initials(founder.name)}
+          </span>
+        )}
+        <div className="min-w-0">
+          <h4 className="font-display text-xl font-bold text-white">{founder.name}</h4>
+          <p className="mt-1 text-sm font-semibold text-sky">{founder.role}</p>
+        </div>
+      </div>
+      <p className="mt-6 flex-1 leading-relaxed text-slate-300">{founder.focus}</p>
+      {founder.linkedin && (
+        <a href={founder.linkedin} target="_blank" rel="noopener noreferrer"
+          className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-edge px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-sky/60 hover:text-white"
+          aria-label={`${founder.name} on LinkedIn (opens in a new tab)`}>
+          <LinkedInIcon className="h-4 w-4" />
+          Connect on LinkedIn
+        </a>
+      )}
+    </div>
+  )
+}
 
 function ConvergenceVisual() {
   // Three equal circles; each label sits in the centre of its circle's own (non-overlapping) area.
@@ -144,6 +178,16 @@ export default function About() {
           </StaggerItem>
         ))}
       </Stagger>
+
+      {/* Founders */}
+      <div className="mt-32">
+        <SectionHeading align="center" as="h3" eyebrow="Leadership" title="Meet the founders." />
+        <Stagger className="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
+          {site.founders.map((f) => (
+            <StaggerItem key={f.name}><FounderCard founder={f} /></StaggerItem>
+          ))}
+        </Stagger>
+      </div>
 
       {/* Values */}
       <div className="mt-32">

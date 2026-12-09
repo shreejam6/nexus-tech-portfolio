@@ -248,15 +248,33 @@
 
 .fx-marquee { mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
 .fx-marquee-track { display: flex; width: max-content; animation: fx-marquee 38s linear infinite; }
+.fx-marquee-slow { animation-duration: 45s; }
 .fx-marquee:hover .fx-marquee-track { animation-play-state: paused; }
 @keyframes fx-marquee { to { transform: translateX(-50%); } }
+
+/* Client logos: original colours with a raised, gently swaying 3D look */
+.logo-3d-wrap { perspective: 700px; }
+.logo-3d {
+  filter:
+    drop-shadow(0 0 0.7px rgb(226 236 255 / 0.6))   /* fine light rim keeps dark logos readable */
+    drop-shadow(1px 1px 0 rgb(3 8 20 / 0.85))
+    drop-shadow(1px 1px 0 rgb(3 8 20 / 0.65))
+    drop-shadow(1px 1px 0 rgb(3 8 20 / 0.45))       /* stacked = 3px extruded edge */
+    drop-shadow(0 14px 14px rgb(0 0 0 / 0.55));     /* soft shadow below */
+  animation: logo-sway 7s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes logo-sway {
+  0%, 100% { transform: rotateX(8deg) rotateY(-16deg) translateY(0); }
+  50% { transform: rotateX(-6deg) rotateY(16deg) translateY(-6px); }
+}
 
 @keyframes fx-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
 .fx-ping { animation: fx-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .nexus-flow, .nexus-spin, .nexus-spin-rev, .nexus-breathe,
-  .fx-aurora, .fx-gradient-text, .fx-marquee-track, .fx-ping { animation: none; }
+  .fx-aurora, .fx-gradient-text, .fx-marquee-track, .fx-ping, .logo-3d { animation: none; }
   .fx-sheen::after { display: none; }
   .nexus-pulse { display: none; }
 }

@@ -30,6 +30,25 @@ export const site = {
     hours: '24/7 — all days of the week',
   },
 
+  // Founders, shown in the About section and in the structured data for Google.
+  // photo (optional): path under /public, e.g. '/team/tanmay.jpg'. Initials show until one is added.
+  founders: [
+    {
+      name: 'Tanmay Deshpande',
+      role: 'Co-founder · Technology',
+      focus: 'Leads technology at Nexus Tech: how our software is designed, built and delivered.',
+      linkedin: 'https://www.linkedin.com/in/tanmay-deshpande-02214b2bb/',
+      photo: '/team/tanmay-deshpande.jpg',
+    },
+    {
+      name: 'Shreekrishna Jamakhandikar',
+      role: 'Co-founder · Business & Sales',
+      focus: 'Leads business and sales: client conversations, project scoping and partnerships.',
+      linkedin: 'https://www.linkedin.com/in/shreekrishna-jamakhandikar-17b9b525a/',
+      photo: '/team/shreekrishna-jamakhandikar.jpg',
+    },
+  ],
+
   social: {
     linkedin: 'https://www.linkedin.com/company/nexus-tech-pune/',
     instagram: '', // add the Instagram page URL here to show the icon in the footer

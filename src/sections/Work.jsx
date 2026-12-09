@@ -14,6 +14,36 @@ import { ProjectTypeBadge } from '../components/ui/Badge'
 import ProjectVisual from '../components/visuals/ProjectVisual'
 import VideoPlayer from '../components/ui/VideoPlayer'
 import { projectCategories, projects, projectTypes } from '../data/projects'
+import { clients } from '../data/clients'
+
+// Repeat the logos so one copy of the strip is wider than the screen; the
+// track holds two identical copies and slides by half for a seamless loop.
+const logoSet = Array.from({ length: 4 }, () => clients).flat()
+
+function ClientLogos() {
+  return (
+    <Reveal className="mt-12">
+      <p className="eyebrow text-slate-500">Companies we have worked with</p>
+      <ul className="sr-only">
+        {clients.map((c) => <li key={c.name}>{c.name}</li>)}
+      </ul>
+      <div className="fx-marquee relative mt-4 overflow-hidden py-6 sm:py-8" aria-hidden="true">
+        <div className="fx-marquee-track fx-marquee-slow items-center">
+          {[...logoSet, ...logoSet].map((c, i) => (
+            <div key={i} className="logo-3d-wrap relative flex h-24 shrink-0 items-center px-8 sm:h-32 sm:px-14">
+              <span className="pointer-events-none absolute inset-x-2 inset-y-0 rounded-full" style={{ background: `radial-gradient(closest-side, rgb(96 150 255 / ${c.glow ?? 0.16}), transparent)` }} aria-hidden="true" />
+              <img
+                src={c.logo} alt="" loading="lazy" decoding="async" draggable="false"
+                style={{ '--h': `${c.height}px`, animationDelay: `${(i % clients.length) * -2.3}s` }}
+                className="logo-3d relative h-[calc(var(--h)*0.75)] w-auto sm:h-(--h)"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </Reveal>
+  )
+}
 
 function CaseStudy({ project, onClose }) {
   const concept = project.type === 'concept'
@@ -117,6 +147,8 @@ export default function Work() {
         title="Turning Ideas Into Digital Reality."
         description="Real projects we have delivered, with demo videos, followed by our own products and concept demonstrations — each clearly labelled."
       />
+
+      {clients.length > 0 && <ClientLogos />}
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {featured.map((p, i) => <FeaturedProject key={p.slug} project={p} onOpen={setOpen} index={i} />)}

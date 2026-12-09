@@ -36,6 +36,13 @@ export function organizationSchema() {
       closes: '23:59',
     },
     sameAs: [site.social.linkedin, site.social.instagram].filter(Boolean),
+    founder: site.founders.map((f) => ({
+      '@type': 'Person',
+      name: f.name,
+      jobTitle: f.role.replace(' · ', ', '),
+      sameAs: [f.linkedin].filter(Boolean),
+      ...(f.photo ? { image: `${site.url}${f.photo}` } : {}),
+    })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Software development services',
