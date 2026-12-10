@@ -12,4 +12,5 @@ export const clients = [
   { name: 'Ghanatva LegTech Pvt. Ltd.', logo: '/clients/ghanatva-legtech.webp', height: 80 },
   { name: 'NexPrime Realty', logo: '/clients/nexprime-realty.webp', height: 50, glow: 0.4 },
   { name: 'OAM Enterprises', logo: '/clients/oam-enterprises.webp', height: 80 },
+  { name: 'House of Mandala Art', logo: '/clients/house-of-mandala-art.webp', height: 56, glow: 0.3 },
 ]
