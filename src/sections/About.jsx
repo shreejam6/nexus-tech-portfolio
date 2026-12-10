@@ -128,7 +128,7 @@ export default function About() {
       </div>
 
       {/* What we do */}
-      <Stagger as="ul" className="mt-20 grid gap-5 md:grid-cols-3">
+      <Stagger as="ul" className="mt-14 grid gap-5 md:grid-cols-3 lg:mt-16">
         {pillars.map((p, i) => (
           <StaggerItem as="li" key={p.title}>
             <Tilt className={`group relative flex h-full flex-col p-7 ${panel} ${panelHover}`}>
@@ -148,7 +148,7 @@ export default function About() {
       </Stagger>
 
       {/* Why we exist — words light up as you scroll */}
-      <div className="mx-auto mt-32 max-w-4xl text-center">
+      <div className="mx-auto mt-20 lg:mt-24 max-w-4xl text-center">
         <Reveal><p className={label}>Why we exist</p></Reveal>
         <ScrollHighlight
           className="mt-8 font-display text-[1.6rem] leading-[1.35] font-semibold text-white sm:text-[2.1rem] lg:text-[2.5rem]"
@@ -163,7 +163,7 @@ export default function About() {
       </div>
 
       {/* Vision & mission */}
-      <Stagger className="mt-32 grid gap-5 lg:grid-cols-2">
+      <Stagger className="mt-20 lg:mt-24 grid gap-5 lg:grid-cols-2">
         {[
           { icon: 'Eye', label: 'Our Vision', text: 'To become a trusted technology partner for businesses by creating innovative, scalable and impactful digital solutions.' },
           { icon: 'Target', label: 'Our Mission', text: 'To simplify business challenges through technology, innovation and intelligent software solutions.' },
@@ -180,7 +180,7 @@ export default function About() {
       </Stagger>
 
       {/* Founders */}
-      <div className="mt-32">
+      <div className="mt-20 lg:mt-24">
         <SectionHeading align="center" as="h3" eyebrow="Leadership" title="Meet the founders." />
         <Stagger className="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
           {site.founders.map((f) => (
@@ -190,7 +190,7 @@ export default function About() {
       </div>
 
       {/* Values */}
-      <div className="mt-32">
+      <div className="mt-20 lg:mt-24">
         <SectionHeading align="center" as="h3" title="The values behind every project." />
         <Stagger as="ul" className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
           {values.map((v) => (

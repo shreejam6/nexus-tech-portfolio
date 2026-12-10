@@ -20,7 +20,7 @@ export default function Insights() {
   return (
     <Section id="insights">
       <SectionHeading
-        eyebrow="08 · Insights"
+        eyebrow="07 · Insights"
         title="Ideas on technology, software and business."
         description="Practical thinking for business owners on building, automating and growing with technology."
       />

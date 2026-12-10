@@ -1,6 +1,5 @@
 import SectionHeading from '../components/SectionHeading'
 import Section from '../components/ui/Section'
-import ProcessTimeline from '../components/ProcessTimeline'
 import Icon from '../components/icons/Icon'
 import Glow from '../components/ui/Glow'
 import { Stagger, StaggerItem, Tilt } from '../components/fx/Motion'
@@ -15,7 +14,7 @@ const reasons = [
   { icon: 'Handshake', title: 'Long-Term Partnership', text: 'Support, improvements and new capabilities long after launch — we are invested in your progress.' },
 ]
 
-/** Why Nexus Tech + development process, flowing as one chapter. */
+/** Why Nexus Tech: the reasons clients choose us. */
 export default function WhyUs() {
   return (
     <Section id="why-us">
@@ -41,16 +40,6 @@ export default function WhyUs() {
           </StaggerItem>
         ))}
       </Stagger>
-
-      <div id="process" className="mt-36 scroll-mt-28">
-        <SectionHeading
-          align="center"
-          eyebrow="06 · How we work"
-          title="From Idea to Implementation."
-          description="A clear, collaborative process that keeps you informed at every stage."
-        />
-        <ProcessTimeline />
-      </div>
     </Section>
   )
 }

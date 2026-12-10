@@ -97,9 +97,9 @@ function CaseStudy({ project, onClose }) {
   )
 }
 
-function FeaturedProject({ project, onOpen, index }) {
+function FeaturedProject({ project, onOpen, index, centered }) {
   return (
-    <Reveal delay={0.08 * index} className="h-full">
+    <Reveal delay={0.08 * index} className={`h-full${centered ? " md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]" : ""}`}>
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-edge bg-ink-2/85 transition-colors duration-500 hover:border-white/20">
         <VideoPlayer {...project.video} title={project.title} className="aspect-[16/9] border-b border-white/8" />
         <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -143,7 +143,7 @@ export default function Work() {
     <Section id="portfolio">
       <Glow className="top-20 -right-60" color="bg-sky/10" />
       <SectionHeading
-        eyebrow="07 · Our Work"
+        eyebrow="06 · Our Work"
         title="Turning Ideas Into Digital Reality."
         description="Real projects we have delivered, with demo videos, followed by our own products and concept demonstrations — each clearly labelled."
       />
@@ -151,10 +151,10 @@ export default function Work() {
       {clients.length > 0 && <ClientLogos />}
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
-        {featured.map((p, i) => <FeaturedProject key={p.slug} project={p} onOpen={setOpen} index={i} />)}
+        {featured.map((p, i) => <FeaturedProject key={p.slug} project={p} onOpen={setOpen} index={i} centered={featured.length % 2 === 1 && i === featured.length - 1} />)}
       </div>
 
-      <Reveal className="mt-20">
+      <Reveal className="mt-16">
         <h3 className="font-display text-2xl font-bold text-white">Products &amp; concept work</h3>
         <p className="mt-2 max-w-2xl text-slate-400">Our own products, plus concept demonstrations that show how we would approach common business problems.</p>
       </Reveal>

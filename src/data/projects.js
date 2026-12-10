@@ -94,6 +94,24 @@ export const projects = [
     results: [],
   },
   {
+    slug: 'house-of-mandala-art-website',
+    title: 'House of Mandala Art — E-commerce Website',
+    type: 'client',
+    category: 'Website Development',
+    industry: 'Handicrafts & Art',
+    visual: 'website',
+    video: { src: '/work/house-of-mandala-art-demo.mp4', poster: '/work/house-of-mandala-art-poster.jpg', duration: '1:41', uploaded: '2026-12-10' },
+    summary: 'An online store and booking website for House of Mandala Art: handcrafted mandala and Lippan décor, workshops and art therapy sessions.',
+    overview:
+      'House of Mandala Art makes hand-drawn mandala and Lippan pieces for the home and runs workshops and art therapy sessions. We built a warm, handcrafted-feeling website where visitors can shop the collection, explore experiences and book a session.',
+    challenge:
+      'The brand sells products, workshops, art therapy and corporate gifting at the same time. The site has to present all of that clearly, let people buy or ask for custom pieces easily, and keep the personal, handmade character of the founder’s work.',
+    solution:
+      'A shop with categories (Lippan & wall art, coasters, cushions, mousepads, tote bags, key holders), search, filters and sorting; product pages with a gallery, add to bag and “Ask a question on WhatsApp”; signature pieces and a founder story; Experiences covering workshops, art therapy and pop-ups; an art therapy page with one-on-one, group and personalised sessions; corporate and bulk gifting enquiries; and a WhatsApp button on every page.',
+    technologies: ['E-commerce website', 'Product catalogue', 'Session booking', 'WhatsApp integration'],
+    results: [],
+  },
+  {
     slug: 'nexus-tech-corporate-website',
     title: 'Nexus Tech Corporate Website',
     type: 'internal',

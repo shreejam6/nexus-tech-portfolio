@@ -5,7 +5,7 @@
 export default function Section({ id, className = '', containerClassName = '', children, ...props }) {
   delete props.tone
   return (
-    <section id={id} className={`relative py-20 sm:py-24 lg:py-32 ${className}`} {...props}>
+    <section id={id} className={`relative py-14 sm:py-16 lg:py-20 ${className}`} {...props}>
       <div className={`container-x relative ${containerClassName}`}>{children}</div>
     </section>
   )

@@ -54,13 +54,13 @@ export default function Contact() {
   }, [wantsDemo, serviceTitle, industry])
 
   return (
-    <Section id="contact" className="pb-28 lg:pb-36">
+    <Section id="contact" className="pb-20 lg:pb-24">
       <Glow className="-top-20 left-1/4" size="h-[640px] w-[900px]" color="bg-brand/20" />
 
       {/* Closing statement flows straight into the form */}
       <SectionHeading
         align="center"
-        eyebrow="09 · Contact"
+        eyebrow="08 · Contact"
         title="Have an Idea? Let's Build It."
         description="Tell us a little about your business and what you need. We'll come back with a clear next step."
       />
