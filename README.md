@@ -1,6 +1,6 @@
-# Nexus Tech — Corporate Website
+# NexEdge Systems — Corporate Website
 
-**We Build What's Next.** The corporate website for Nexus Tech, built with React, Vite, Tailwind CSS v4, React Router, Framer Motion and Lucide.
+**We Build What's Next.** The corporate website for NexEdge Systems, built with React, Vite, Tailwind CSS v4, React Router, Framer Motion and Lucide.
 
 ## Getting started
 
@@ -51,7 +51,7 @@ highlights the section in view.
 | `/#services`, `/#service-<slug>` | Services (deep link opens that service's detail panel) |
 | `/#solutions`, `/#solution-<slug>` | Industries / Solutions (deep link selects that industry tab) |
 | `/#products`, `/#nexcrm`, `/#nexcrm-features` | Products / NEXCRM |
-| `/#why-us`, `/#process` | Why Nexus Tech, How we work |
+| `/#why-us`, `/#process` | Why NexEdge Systems, How we work |
 | `/#portfolio` | Portfolio (case studies open in a dialog) |
 | `/#insights` | Insights (articles open in a dialog) |
 | `/#contact` | Contact |

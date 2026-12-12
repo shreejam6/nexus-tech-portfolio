@@ -18,7 +18,7 @@ function Frame({ title, children }) {
 
 function Website() {
   return (
-    <Frame title="nexustech · home">
+    <Frame title="nexedge · home">
       <div className="h-full rounded bg-ink p-3">
         <div className="mb-4 flex items-center justify-between"><span className="h-2 w-10 rounded bg-white/30" /><span className="flex gap-1.5">{[1, 2, 3, 4].map((i) => <i key={i} className="h-1 w-5 rounded bg-white/15" />)}</span></div>
         <div className="h-3 w-3/4 rounded bg-white/70" />

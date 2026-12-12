@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
 /**
- * Nexus Tech mark: a rounded "n" with the green "spark" dot.
+ * NexEdge Systems mark: a rounded "n" with the green "spark" dot.
  * Inline so it stays crisp at any size and can be animated.
  */
 export function LogoMark({ className = 'h-8 w-8' }) {
@@ -22,20 +22,25 @@ export function LogoMark({ className = 'h-8 w-8' }) {
 }
 
 /**
- * Full logo (vector, text converted to shapes, so it renders identically everywhere).
+ * Full logo: the mark plus the NexEdge Systems name, set in the site's display font
+ * (Manrope) so it stays sharp at any size.
  * variant="wordmark" — icon + name, for the navbar.
  * variant="full"     — icon + name + "We Build, What's next", for the footer.
  */
 export default function Logo({ variant = 'wordmark', className = '' }) {
   const full = variant === 'full'
   return (
-    <img
-      src={full ? '/logo/nexus-tech-logo-dark.svg' : '/logo/nexus-tech-logo-dark-wordmark.svg'}
-      alt="Nexus Tech"
-      width={full ? 2000 : 2378}
-      height={512}
-      className={`${full ? 'h-14' : 'h-10'} w-auto select-none ${className}`}
-      draggable="false"
-    />
+    <span className={`inline-flex items-center gap-2.5 select-none ${className}`} role="img" aria-label="NexEdge Systems">
+      <LogoMark className={full ? 'h-14 w-14' : 'h-9 w-9 sm:h-10 sm:w-10'} />
+      <span className="flex flex-col font-display leading-none" aria-hidden="true">
+        <span className={`whitespace-nowrap tracking-tight ${full ? 'text-[1.75rem]' : 'text-[1.35rem] sm:text-[1.55rem]'}`}>
+          <span className="font-extrabold text-white">Nex</span>
+          <span className="bg-gradient-to-r from-[#6EACE9] to-[#80C685] bg-clip-text font-extrabold text-transparent">E</span>
+          <span className="font-extrabold text-white">dge</span>
+          <span className="ml-1.5 font-light text-[#7fb0ff]">systems</span>
+        </span>
+        {full && <span className="mt-1.5 text-sm font-medium tracking-wide text-slate-400">We Build, What's next</span>}
+      </span>
+    </span>
   )
 }

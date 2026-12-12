@@ -1,10 +1,10 @@
 /**
- * Nexus Tech products. To launch a new product, add an object here —
+ * NexEdge Systems products. To launch a new product, add an object here —
  * the Products page, navigation and sitemap pick it up automatically.
  * Set `page` to a custom route if the product has a dedicated landing page.
  *
  * Feature list for NEXCRM is limited to capabilities confirmed by the
- * Nexus Tech team. Add `planned: true` to any future capability so the UI
+ * NexEdge Systems team. Add `planned: true` to any future capability so the UI
  * labels it as planned rather than available.
  */
 export const products = [

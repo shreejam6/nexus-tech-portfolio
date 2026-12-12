@@ -1,4 +1,4 @@
-/** How a Nexus Tech project runs — used by the home timeline and service pages. */
+/** How a NexEdge Systems project runs — used by the home timeline and service pages. */
 export const processSteps = [
   { icon: 'Compass', title: 'Discover', text: 'Understand the business, goals and challenges.' },
   { icon: 'ListChecks', title: 'Plan', text: 'Define requirements, features and development strategy.' },

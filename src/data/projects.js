@@ -3,7 +3,7 @@
  *
  * `type` must honestly describe each entry:
  *   - 'client'   Completed client project (only add with the client’s permission)
- *   - 'internal' Built by Nexus Tech for its own use or as its own product
+ *   - 'internal' Built by NexEdge Systems for its own use or as its own product
  *   - 'concept'  Concept demonstration showing how we would approach a problem
  *
  * `results` must only contain verified outcomes. Leave it empty otherwise.
@@ -13,7 +13,7 @@
  */
 export const projectTypes = {
   client: { label: 'Client project', description: 'Completed for a client.' },
-  internal: { label: 'Internal product', description: 'Built by Nexus Tech.' },
+  internal: { label: 'Internal product', description: 'Built by NexEdge Systems.' },
   concept: { label: 'Concept demonstration', description: 'Illustrates our approach — not a client engagement.' },
 }
 
@@ -48,7 +48,7 @@ export const projects = [
     video: { src: '/work/nexcrm-demo.mp4', webm: '/work/nexcrm-demo.webm', poster: '/work/nexcrm-poster.jpg', duration: '2:50', uploaded: '2026-12-08' },
     summary: 'Our own CRM product for real estate businesses, covering leads, customers, properties, pipelines, follow-ups and site visits.',
     overview:
-      'NEXCRM is Nexus Tech’s first software product: a CRM built specifically for real estate sales teams, bringing leads, customers, properties and the sales pipeline into one platform.',
+      'NEXCRM is NexEdge Systems’ first software product: a CRM built specifically for real estate sales teams, bringing leads, customers, properties and the sales pipeline into one platform.',
     challenge:
       'Real estate teams commonly manage enquiries, follow-ups and site visits across spreadsheets, notebooks and personal phones. That makes it hard to respond quickly, follow up consistently and give management an accurate picture of the pipeline.',
     solution:
@@ -112,15 +112,15 @@ export const projects = [
     results: [],
   },
   {
-    slug: 'nexus-tech-corporate-website',
-    title: 'Nexus Tech Corporate Website',
+    slug: 'nexedge-systems-corporate-website',
+    title: 'NexEdge Systems Corporate Website',
     type: 'internal',
     category: 'Website Development',
     industry: 'Technology',
     visual: 'website',
     summary: 'This website: a fast, SEO-ready React platform with data-driven pages for services, industries, products and insights.',
     overview:
-      'The Nexus Tech website is built as a content platform rather than a static brochure — every service, industry, product and portfolio entry is rendered from structured data, ready to move into a CMS.',
+      'The NexEdge Systems website is built as a content platform rather than a static brochure — every service, industry, product and portfolio entry is rendered from structured data, ready to move into a CMS.',
     challenge:
       'A new technology company needs a website that communicates a broad offering clearly, generates enquiries and can grow with new products and industries without being redesigned.',
     solution:

@@ -105,7 +105,7 @@ export default function Contact() {
               <InfoRow icon={MapPin} label="Office">{site.contact.address.map((l) => <span key={l} className="block">{l}</span>)}</InfoRow>
               <InfoRow icon={Clock} label="Hours">{site.contact.hours}</InfoRow>
               <InfoRow icon={LinkedInIcon} label="LinkedIn">
-                <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-sky">Follow Nexus Tech</a>
+                <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-sky">Follow NexEdge Systems</a>
               </InfoRow>
             </div>
           </StaggerItem>

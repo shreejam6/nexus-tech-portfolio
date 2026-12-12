@@ -40,7 +40,7 @@ export default function Footer() {
       <div className="container-x pt-12 pb-10">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_2.6fr]">
           <div>
-            <AnchorLink to="/#top" aria-label="Nexus Tech — home"><Logo variant="full" /></AnchorLink>
+            <AnchorLink to="/#top" aria-label="NexEdge Systems — home"><Logo variant="full" /></AnchorLink>
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-slate-400">
               A technology and software development company helping businesses innovate, automate and scale through custom software, CRM systems, automation and data.
             </p>
@@ -53,7 +53,7 @@ export default function Footer() {
             </ul>
             <div className="mt-8 flex gap-2">
               {socials.map(({ label, href, Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Nexus Tech on ${label}`}
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`NexEdge Systems on ${label}`}
                   className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition-colors hover:border-white/25 hover:text-white">
                   <Icon className="h-4 w-4" />
                 </a>

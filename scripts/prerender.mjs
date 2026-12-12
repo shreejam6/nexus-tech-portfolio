@@ -58,7 +58,7 @@ function renderPage({ path, title, description, schema, body }) {
 }
 
 const contactHtml = () =>
-  `<h2>Contact Nexus Tech</h2>` +
+  `<h2>Contact NexEdge Systems</h2>` +
   `<p>Pune, Maharashtra · <a href="mailto:${site.contact.email}">${site.contact.email}</a></p>` +
   ul(site.contact.phones.map((p) => `${esc(p.name)}: <a href="tel:${p.href}">${esc(p.display)}</a>`))
 
@@ -71,7 +71,7 @@ renderPage({
   description: homeSeo.description,
   schema: [organizationSchema(), ...projectVideoSchemas()],
   body:
-    `<h1>Nexus Tech — Software, Website &amp; App Development in Pune</h1>` +
+    `<h1>NexEdge Systems — Software, Website &amp; App Development in Pune</h1>` +
     `<p>${esc(homeSeo.description)}</p>` +
     `<p>${esc(site.message)}</p>` +
     `<h2>Our services</h2>${serviceLinks(servicePages)}` +

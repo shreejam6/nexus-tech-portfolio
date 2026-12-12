@@ -3,7 +3,7 @@ import { useSEO } from '../hooks/useSEO'
 import { site } from '../data/site'
 
 const sections = [
-  { heading: 'Who we are', body: [`This Privacy Policy explains how ${site.legalName} ("Nexus Tech", "we", "us") collects, uses and protects personal information when you visit this website or contact us.`] },
+  { heading: 'Who we are', body: [`This Privacy Policy explains how ${site.legalName} ("we", "us") collects, uses and protects personal information when you visit this website or contact us.`] },
   {
     heading: 'Information we collect',
     body: ['We collect information you choose to provide, and limited technical information when you use the website.'],
@@ -27,6 +27,6 @@ const sections = [
 ]
 
 export default function PrivacyPolicy() {
-  useSEO({ title: 'Privacy Policy', description: 'How Nexus Tech collects, uses and protects personal information.', path: '/privacy-policy' })
+  useSEO({ title: 'Privacy Policy', description: 'How NexEdge Systems collects, uses and protects personal information.', path: '/privacy-policy' })
   return <LegalPage title="Privacy Policy" intro="How we collect, use and protect your information." updated="To be confirmed before launch" sections={sections} />
 }

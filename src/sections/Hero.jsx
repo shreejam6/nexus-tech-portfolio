@@ -51,7 +51,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.7, ease }}
             className="inline-flex items-center gap-2.5 rounded-full border border-edge bg-ink-2/70 py-1.5 pr-4 pl-1.5 text-[12px] whitespace-nowrap text-slate-300 backdrop-blur-md sm:text-[13px]"
           >
-            <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">Nexus Tech</span>
+            <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">NexEdge Systems</span>
             <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
               <span className="fx-ping absolute inline-flex h-full w-full rounded-full bg-lime/70" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />

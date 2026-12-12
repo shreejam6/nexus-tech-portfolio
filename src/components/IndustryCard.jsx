@@ -74,7 +74,7 @@ export default function IndustryCard({ industry }) {
               </span>
             </div>
             <div className="rounded-xl border border-lime/20 bg-lime/[0.05] p-5">
-              <p className="text-xs font-bold tracking-[0.12em] text-lime uppercase">With Nexus Tech</p>
+              <p className="text-xs font-bold tracking-[0.12em] text-lime uppercase">With NexEdge Systems</p>
               <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {industry.benefits.map((b) => (
                   <li key={b} className="flex gap-2.5 text-[14px] leading-snug text-slate-200">

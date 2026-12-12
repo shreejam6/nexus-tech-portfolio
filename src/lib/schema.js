@@ -18,7 +18,7 @@ export function organizationSchema() {
     slogan: site.tagline,
     description: homeSeo.description,
     url: `${site.url}/`,
-    logo: `${site.url}/logo/nexus-tech-logo-4k.png`,
+    logo: `${site.url}/logo/nexedge-systems-logo-4k.png`,
     image: `${site.url}/images/og-image.png`,
     email: site.contact.email,
     telephone: site.contact.phones.map((p) => p.href),

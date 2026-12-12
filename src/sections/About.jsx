@@ -71,7 +71,7 @@ function ConvergenceVisual() {
   return (
     <figure className="relative mx-auto w-full max-w-md">
       <svg viewBox="0 0 340 312" className="w-full overflow-visible" role="img" aria-labelledby="conv-title">
-        <title id="conv-title">Business understanding, technology and creativity converge into Nexus Tech solutions</title>
+        <title id="conv-title">Business understanding, technology and creativity converge into NexEdge Systems solutions</title>
         {circles.map((c, i) => (
           <motion.circle
             key={c.label}
@@ -119,7 +119,7 @@ export default function About() {
       <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <div>
           <SectionHeading
-            eyebrow="01 · About Nexus Tech"
+            eyebrow="01 · About NexEdge Systems"
             title="Technology That Moves Businesses Forward."
             description="Every business has unique challenges. We combine technology, creativity and business understanding to make everyday operations simpler, smarter and more efficient."
           />

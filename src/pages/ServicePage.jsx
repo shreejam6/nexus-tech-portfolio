@@ -164,7 +164,7 @@ function ServiceContent({ page }) {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal>
             <h2 className="text-3xl leading-tight font-bold text-white sm:text-4xl">Frequently asked questions</h2>
-            <p className="mt-4 text-slate-400">About {page.name.toLowerCase()} with Nexus Tech.</p>
+            <p className="mt-4 text-slate-400">About {page.name.toLowerCase()} with NexEdge Systems.</p>
           </Reveal>
           <Reveal delay={0.1} className="space-y-3">
             {page.faqs.map((f, i) => (

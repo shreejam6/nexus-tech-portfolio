@@ -174,7 +174,7 @@ export default function Navbar() {
         Skip to content
       </a>
       <nav className="container-x flex h-[72px] items-center justify-between gap-6" aria-label="Main">
-        <AnchorLink to="/#top" onClick={closeAll} aria-label="Nexus Tech — home" className="shrink-0">
+        <AnchorLink to="/#top" onClick={closeAll} aria-label="NexEdge Systems — home" className="shrink-0">
           <Logo />
         </AnchorLink>
 

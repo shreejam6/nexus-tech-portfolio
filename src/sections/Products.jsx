@@ -64,7 +64,7 @@ export default function Products() {
 
       {/* Product solutions */}
       <div className="mt-20">
-        <SectionHeading align="center" as="h3" title="More Solutions From Nexus Tech." description="Sell online, connect your social channels and answer customers instantly." />
+        <SectionHeading align="center" as="h3" title="More Solutions From NexEdge Systems." description="Sell online, connect your social channels and answer customers instantly." />
         <Stagger as="ul" className="mt-14 grid gap-5 lg:grid-cols-3" stagger={0.1}>
           {productSolutions.map((s) => {
             const Visual = visuals[s.visual]

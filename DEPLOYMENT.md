@@ -1,4 +1,4 @@
-# Deploying Nexus Tech to nexus-tech.co.in
+# Deploying NexEdge Systems to nexus-tech.co.in
 
 The site is a static React app. `npm run build` creates a `dist/` folder, and that folder is the whole website.
 The domain was bought at GoDaddy. A domain is only the name, so the site files still need a host.
@@ -41,7 +41,7 @@ The domain `https://www.nexus-tech.co.in` is already set for canonical URLs, Ope
 ```powershell
 git init
 git add .
-git commit -m "Nexus Tech website"
+git commit -m "NexEdge Systems website"
 git branch -M main
 git remote add origin https://github.com/<your-username>/nexus-tech-website.git
 git push -u origin main

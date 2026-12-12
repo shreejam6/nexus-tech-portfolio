@@ -56,7 +56,7 @@ function CaseStudy({ project, onClose }) {
       {concept && (
         <p className="flex gap-3 rounded-lg border border-amber-300/25 bg-amber-400/[0.08] p-4 text-sm text-amber-100" role="note">
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          This is a concept demonstration. It shows how Nexus Tech would approach this problem and is not a client engagement.
+          This is a concept demonstration. It shows how NexEdge Systems would approach this problem and is not a client engagement.
         </p>
       )}
       {project.video ? (

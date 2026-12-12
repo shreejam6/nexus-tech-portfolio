@@ -6,14 +6,14 @@
  * read by build scripts (sitemap) and later be sourced from a CMS.
  */
 export const site = {
-  name: 'Nexus Tech',
-  legalName: 'Nexus Tech', // PLACEHOLDER: registered company name
+  name: 'NexEdge Systems',
+  legalName: 'NexEdge Systems', // PLACEHOLDER: registered company name
   tagline: "We Build What's Next.",
   subTagline: 'Technology. Innovation. Possibilities.',
   closingLine: 'Build the future. Build with Nexus.',
   message: "We don't just build software. We build solutions that move businesses forward.",
   description:
-    'Nexus Tech is a technology and software development company helping businesses innovate, automate and grow through custom software, CRM systems, automation, integrations and data analytics.',
+    'NexEdge Systems is a technology and software development company helping businesses innovate, automate and grow through custom software, CRM systems, automation, integrations and data analytics.',
 
   // Production domain (also used for canonical URLs and sitemap.xml)
   url: 'https://www.nexus-tech.co.in',
@@ -36,7 +36,7 @@ export const site = {
     {
       name: 'Tanmay Deshpande',
       role: 'Co-founder · Technology',
-      focus: 'Leads technology at Nexus Tech: how our software is designed, built and delivered.',
+      focus: 'Leads technology at NexEdge Systems: how our software is designed, built and delivered.',
       linkedin: 'https://www.linkedin.com/in/tanmay-deshpande-02214b2bb/',
       photo: '/team/tanmay-deshpande.jpg',
     },

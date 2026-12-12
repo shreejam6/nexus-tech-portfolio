@@ -21,8 +21,8 @@ const startFaq = {
   a: 'Send an enquiry through the contact form or call us. We review your requirements, set up an introductory conversation to understand your business, and then propose a recommended solution, scope and next steps.',
 }
 const locationFaq = {
-  q: 'Where is Nexus Tech based?',
-  a: 'Nexus Tech is based in Pune, Maharashtra. You can reach the team by phone or at admin@nexus-tech.co.in.',
+  q: 'Where is NexEdge Systems based?',
+  a: 'NexEdge Systems is based in Pune, Maharashtra. You can reach the team by phone or at admin@nexus-tech.co.in.',
 }
 
 /** Per-page search metadata and one service-specific FAQ. */
@@ -30,7 +30,7 @@ const meta = {
   'custom-software-development': {
     title: 'Custom Software Development Company in Pune',
     h1: 'Custom Software Development in Pune',
-    description: 'Nexus Tech builds custom software in Pune — business applications, portals and workflow tools designed around how your business actually works.',
+    description: 'NexEdge Systems builds custom software in Pune — business applications, portals and workflow tools designed around how your business actually works.',
     faq: {
       q: 'When is custom software better than an off-the-shelf tool?',
       a: 'When generic tools do not fit how your team works, when critical processes still run on spreadsheets, or when several disconnected systems hold duplicated data. Custom software is built around your processes instead of forcing you to adapt to a tool.',
@@ -241,7 +241,7 @@ export const getServicePage = (slug) => servicePages.find((p) => p.slug === slug
 
 /** Home page search metadata. */
 export const homeSeo = {
-  title: 'Nexus Tech | Software, Website & App Development Company in Pune',
+  title: 'NexEdge Systems | Software, Website & App Development Company in Pune',
   description:
-    'Nexus Tech is a software development company in Pune building websites, web and mobile apps, custom CRM software, business automation, API integrations, Shopify stores and chatbots.',
+    'NexEdge Systems is a software development company in Pune building websites, web and mobile apps, custom CRM software, business automation, API integrations, Shopify stores and chatbots.',
 }

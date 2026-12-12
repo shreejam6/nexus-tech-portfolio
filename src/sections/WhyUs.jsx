@@ -14,14 +14,14 @@ const reasons = [
   { icon: 'Handshake', title: 'Long-Term Partnership', text: 'Support, improvements and new capabilities long after launch — we are invested in your progress.' },
 ]
 
-/** Why Nexus Tech: the reasons clients choose us. */
+/** Why NexEdge Systems: the reasons clients choose us. */
 export default function WhyUs() {
   return (
     <Section id="why-us">
       <Glow className="top-1/3 -right-72" color="bg-sky/10" />
       <SectionHeading
         align="center"
-        eyebrow="05 · Why Nexus Tech"
+        eyebrow="05 · Why NexEdge Systems"
         title="More Than Technology. A Partner in Progress."
         description="We don't just build software. We build solutions that move businesses forward."
       />

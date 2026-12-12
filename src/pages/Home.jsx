@@ -11,7 +11,7 @@ import { useSEO } from '../hooks/useSEO'
 import { homeSeo } from '../data/seo'
 
 /**
- * The whole Nexus Tech website as one continuous page. Every section sits
+ * The whole NexEdge Systems website as one continuous page. Every section sits
  * on the same dark canvas, so scrolling flows without visible breaks.
  */
 export default function Home() {

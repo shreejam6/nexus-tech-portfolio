@@ -78,7 +78,7 @@ export async function submitLead(formType, values) {
     return postJson(WEB3FORMS_URL, {
       access_key: config.web3formsKey,
       subject: `${title} — ${values.fullName?.trim() || 'Website visitor'}`,
-      from_name: 'Nexus Tech website',
+      from_name: 'NexEdge Systems website',
       replyto: values.email?.trim(),
       ...toEmailFields(formType, values),
     })
