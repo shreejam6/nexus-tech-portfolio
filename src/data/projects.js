@@ -112,6 +112,24 @@ export const projects = [
     results: [],
   },
   {
+    slug: 'dialed-by-kush-website',
+    title: 'DialedByKush — Watch Customiser Store',
+    type: 'client',
+    category: 'Website Development',
+    industry: 'Fashion & Accessories',
+    visual: 'website',
+    video: { src: '/work/dialed-by-kush-demo.mp4', poster: '/work/dialed-by-kush-poster.jpg', duration: '2:04', uploaded: '2026-12-17' },
+    summary: 'An online store for DialedByKush, where classic Casio and HMT watches get hand-painted dials in small numbered editions, with a live “Design your own” watch builder.',
+    overview:
+      'DialedByKush repaints the dials of classic Casio and HMT watches by hand and sells each design as a small numbered run. We built a bright, playful store that shows the current drops, explains how the editions work and lets customers design their own watch.',
+    challenge:
+      'Every design is a limited run of five to fifty pieces, and some are made to order. The site has to show what is still available, explain the edition sizes simply, let customers build a custom watch with a clear price, and keep the hand-made, personal feel of the artist’s work.',
+    solution:
+      'A home page with the current drops and how many of each edition are left; made-to-order evergreen designs; a “Design your own” builder with a live preview where customers pick a case, a dial colour and an artwork (or upload their own image) and see the price update; product pages with the story behind each design, edition progress and specs; and The Studio and My story pages about the painting process and the artist.',
+    technologies: ['E-commerce website', 'Product configurator', 'Live preview', 'Limited-edition stock'],
+    results: [],
+  },
+  {
     slug: 'nexedge-systems-corporate-website',
     title: 'NexEdge Systems Corporate Website',
     type: 'internal',

@@ -70,8 +70,9 @@ export default function Work() {
           </Reveal>
           <Reveal delay={0.16}><ProjectTile project={get('oam-billing-software')} onOpen={setOpen} className="h-full" /></Reveal>
 
-          <Reveal className="md:col-span-2"><ProjectTile project={get('house-of-mandala-art-website')} onOpen={setOpen} className="h-full" /></Reveal>
-          <Reveal delay={0.08} className="flex flex-col items-center justify-center gap-5 rounded-3xl border border-dashed border-white/20 p-7 text-center">
+          <Reveal><ProjectTile project={get('house-of-mandala-art-website')} onOpen={setOpen} className="h-full" /></Reveal>
+          <Reveal delay={0.08}><ProjectTile project={get('dialed-by-kush-website')} onOpen={setOpen} className="h-full" /></Reveal>
+          <Reveal delay={0.16} className="flex flex-col items-center justify-center gap-5 rounded-3xl border border-dashed border-white/20 p-7 text-center">
             <SpinBadge to="/#contact" text="YOUR PROJECT NEXT" repeat={2} size={120} tone="mint" label="Start your project" />
             <p className="font-display text-lg font-bold text-white">Your project could be next.</p>
           </Reveal>
