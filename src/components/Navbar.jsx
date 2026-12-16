@@ -9,7 +9,7 @@ import Icon from './icons/Icon'
 import { mainNav, secondaryNav } from '../data/navigation'
 import { services } from '../data/services'
 import { industries } from '../data/industries'
-import { dashboards, projects } from '../data/projects'
+import { productSolutions, products } from '../data/products'
 import { lockScroll, unlockScroll } from '../lib/scroll'
 
 /* ---------- Dropdown panels (data-driven, all link to in-page sections) ---------- */
@@ -29,7 +29,7 @@ function ServicesMenu({ onNavigate }) {
       <div className="flex flex-col justify-between border-l border-white/8 bg-white/[0.02] p-5">
         <div>
           <p className="eyebrow text-sky">Services</p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400">Dashboards, analytics and predictive models built on your plant data.</p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">Ten disciplines, one goal: technology that solves real business problems.</p>
         </div>
         <AnchorLink to="/#services" onClick={onNavigate} className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
           All services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -57,39 +57,37 @@ function SolutionsMenu({ onNavigate }) {
   )
 }
 
-function WorkMenu({ onNavigate }) {
+function ProductsMenu({ onNavigate }) {
   return (
-    <div className="grid w-[min(92vw,640px)] grid-cols-2 gap-4 p-4">
-      <div>
-        <p className="eyebrow px-2.5 text-sky">Case studies</p>
-        <ul className="mt-2 space-y-0.5">
-          {projects.map((p) => (
-            <li key={p.slug}>
-              <AnchorLink to="/#portfolio" onClick={onNavigate} className="block rounded-lg px-2.5 py-2 text-[13px] font-medium text-slate-200 transition-colors hover:bg-white/[0.05] hover:text-white">{p.title}</AnchorLink>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="border-l border-white/8 pl-4">
-        <p className="eyebrow px-2.5 text-sky">Demo dashboards</p>
-        <ul className="mt-2 space-y-0.5">
-          {dashboards.map((d) => (
-            <li key={d.slug}>
-              <a href={d.href} target="_blank" rel="noopener" onClick={onNavigate} className="group flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-slate-200 transition-colors hover:bg-white/[0.05] hover:text-white">
-                {d.title}<ArrowUpRight className="h-3.5 w-3.5 text-slate-500 group-hover:text-white" />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <AnchorLink to="/#dashboards" onClick={onNavigate} className="group mt-2 inline-flex items-center gap-1.5 px-2.5 text-sm font-semibold text-white">
-          See all dashboards <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+    <div className="w-[min(92vw,380px)] p-3">
+      {products.map((p) => (
+        <AnchorLink key={p.slug} to={`/#${p.slug}`} onClick={onNavigate} className="group block rounded-lg border border-white/8 bg-gradient-to-br from-brand/15 to-transparent p-4 transition-colors hover:border-brand/40">
+          <span className="flex items-center justify-between">
+            <span className="font-display text-base font-extrabold tracking-wide text-white">{p.name}</span>
+            <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-white" />
+          </span>
+          <span className="mt-0.5 block text-xs font-medium text-sky">{p.category}</span>
+          <span className="mt-2 block text-[13px] leading-snug text-slate-400">{p.tagline}</span>
         </AnchorLink>
-      </div>
+      ))}
+      <ul className="mt-2 space-y-0.5">
+        {productSolutions.map((s) => (
+          <li key={s.slug}>
+            <AnchorLink to={`/#product-${s.slug}`} onClick={onNavigate} className="group flex items-center gap-3 rounded-lg px-2.5 py-2 transition-colors hover:bg-white/[0.05]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand/15 text-sky group-hover:bg-brand group-hover:text-white"><Icon name={s.icon} className="h-4 w-4" /></span>
+              <span className="text-sm font-medium text-slate-200 group-hover:text-white">{s.name}</span>
+            </AnchorLink>
+          </li>
+        ))}
+      </ul>
+      <AnchorLink to="/?enquiry=demo#contact" onClick={onNavigate} className="group mt-1 flex items-center gap-1.5 border-t border-white/8 px-2.5 pt-3 pb-1 text-sm font-semibold text-white">
+        Request a demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+      </AnchorLink>
     </div>
   )
 }
 
-const menus = { services: ServicesMenu, solutions: SolutionsMenu, work: WorkMenu }
+const menus = { services: ServicesMenu, solutions: SolutionsMenu, products: ProductsMenu }
 
 /** Which section is currently in the middle of the viewport (homepage only). */
 function useActiveSection(enabled) {
@@ -274,7 +272,7 @@ export default function Navbar() {
                   const sub =
                     item.menu === 'services' ? services.map((s) => ({ label: s.title, to: `/#service-${s.slug}` }))
                     : item.menu === 'solutions' ? industries.map((i) => ({ label: i.title, to: `/#solution-${i.slug}` }))
-                    : item.menu === 'work' ? [{ label: 'Case studies', to: '/#portfolio' }, { label: 'Demo dashboards', to: '/#dashboards' }]
+                    : item.menu === 'products' ? [...products.map((p) => ({ label: `${p.name} — ${p.category}`, to: `/#${p.slug}` })), ...productSolutions.map((x) => ({ label: x.name, to: `/#product-${x.slug}` })), { label: 'Request a demo', to: '/?enquiry=demo#contact' }]
                     : null
                   const expanded = mobileSection === item.menu
                   return (

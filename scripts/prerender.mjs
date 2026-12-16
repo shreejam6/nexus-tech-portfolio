@@ -71,12 +71,12 @@ renderPage({
   description: homeSeo.description,
   schema: [organizationSchema(), ...projectVideoSchemas()],
   body:
-    `<h1>NexEdge Systems — Industrial Automation, Process Monitoring &amp; Predictive Maintenance</h1>` +
+    `<h1>NexEdge Systems — Software, Website &amp; App Development in Pune</h1>` +
     `<p>${esc(homeSeo.description)}</p>` +
     `<p>${esc(site.message)}</p>` +
     `<h2>Our services</h2>${serviceLinks(servicePages)}` +
     `<h2>Industries we serve</h2>${ul(industries.map((i) => esc(i.title)))}` +
-    `<h2>Problems we have solved</h2>${ul(projects.filter((p) => p.video).map((p) => `<strong>${esc(p.title)}</strong> — ${esc(p.summary)}`))}` +
+    `<h2>Recent projects</h2>${ul(projects.filter((p) => p.video).map((p) => `<strong>${esc(p.title)}</strong> — ${esc(p.summary)}`))}` +
     contactHtml(),
 })
 

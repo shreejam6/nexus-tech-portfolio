@@ -9,6 +9,7 @@ import { trackEvent } from '../lib/analytics'
 import { integrations } from '../config'
 import { site } from '../data/site'
 import { services } from '../data/services'
+import { productSolutions } from '../data/products'
 import { enquiryOptions } from '../data/navigation'
 
 const projectSchema = {
@@ -90,7 +91,7 @@ export default function ContactForm({ variant = 'project', defaultService = '', 
         {!isDemo && (
           <>
             <FormField label="Industry" required as="select" options={enquiryOptions.industries} {...field('industry')} />
-            <FormField label="Service Required" required as="select" options={[...services.map((s) => s.title), 'Not sure yet']} {...field('service')} />
+            <FormField label="Service Required" required as="select" options={[...services.map((s) => s.title), ...productSolutions.map((p) => p.name), 'Not sure yet']} {...field('service')} />
           </>
         )}
 
@@ -100,7 +101,7 @@ export default function ContactForm({ variant = 'project', defaultService = '', 
           optional={isDemo}
           as="textarea"
           className="sm:col-span-2"
-          placeholder={isDemo ? 'Which dashboards or case studies you would like to see, and anything about your plant we should know.' : 'Tell us about your plant, the equipment involved, the problem you want to solve and any timelines.'}
+          placeholder={isDemo ? 'Team size, current tools, or anything specific you want covered in the demo.' : 'Tell us about your business, the challenge you want to solve and any timelines.'}
           hint={isDemo ? undefined : 'At least 20 characters.'}
           {...field('message')}
         />

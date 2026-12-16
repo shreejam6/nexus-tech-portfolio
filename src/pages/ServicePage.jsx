@@ -38,7 +38,7 @@ function ServiceContent({ page }) {
   return (
     <>
       <PageHero
-        eyebrow="Industrial services"
+        eyebrow={page.kind === 'solution' ? 'Solutions · Pune' : 'Services · Pune'}
         title={page.h1}
         description={page.summary}
         breadcrumbs={[{ label: 'Services', to: '/#services' }, { label: page.name }]}
@@ -66,7 +66,7 @@ function ServiceContent({ page }) {
       <Section className="pt-8! sm:pt-12!">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <Reveal>
-            <h2 className="text-3xl leading-tight font-bold text-white sm:text-4xl">{page.name} built around your plant</h2>
+            <h2 className="text-3xl leading-tight font-bold text-white sm:text-4xl">{page.name} built around your business</h2>
             <p className="mt-6 text-lg leading-relaxed text-slate-300">{page.overview}</p>
           </Reveal>
           {page.problems?.length > 0 && (
@@ -87,7 +87,7 @@ function ServiceContent({ page }) {
       {/* Deliverables */}
       <Section className="pt-0!">
         <Glow className="top-0 -right-72" color="bg-sky/10" />
-        <SectionHeading eyebrow="What we deliver" title="What you get" />
+        <SectionHeading eyebrow="What we deliver" title={`Our ${page.shortName} services`} />
         <Stagger as="ul" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
           {page.deliverables.map((d, i) => (
             <StaggerItem as="li" key={d} className={`group p-6 ${panel} ${panelHover}`}>
@@ -144,7 +144,7 @@ function ServiceContent({ page }) {
 
       {/* Process */}
       <Section className="pt-0!">
-        <SectionHeading eyebrow="How we work" title="From first plant walk-through to go-live and beyond." />
+        <SectionHeading eyebrow="How we work" title="From first conversation to launch and beyond." />
         <Stagger as="ol" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
           {processSteps.map((s, i) => (
             <StaggerItem as="li" key={s.title} className={`group flex gap-4 p-6 ${panel}`}>
@@ -184,7 +184,7 @@ function ServiceContent({ page }) {
       <Section className="pt-0!">
         <Reveal className="relative overflow-hidden rounded-3xl border border-sky/25 bg-gradient-to-br from-brand/40 via-ink-2 to-ink-2 p-8 sm:p-12">
           <h2 className="max-w-2xl text-3xl leading-tight font-bold text-white sm:text-4xl">Planning a {page.shortName.toLowerCase()} project?</h2>
-          <p className="mt-4 max-w-xl text-lg text-slate-300">Tell us about your plant and the problem. We will come back with a clear next step.</p>
+          <p className="mt-4 max-w-xl text-lg text-slate-300">Tell us what you need. We will come back with a clear next step.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to={`/?service=${page.slug}#contact`} size="lg" arrow>Start your project</Button>
             <Button href={`mailto:${site.contact.email}?subject=${encodeURIComponent(`${page.name} enquiry`)}`} variant="outline" size="lg">Email {site.contact.email}</Button>

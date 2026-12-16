@@ -70,7 +70,7 @@ export default function Contact({ intro }) {
       <div className="mt-14 grid gap-5 lg:grid-cols-[1.45fr_1fr] lg:items-start">
         <Reveal className={`p-6 sm:p-10 ${panel}`}>
           <div role="tablist" aria-label="Enquiry type" className="mb-8 inline-flex rounded-xl border border-edge bg-ink p-1">
-            {[['project', 'Discuss Your Plant'], ['demo', 'Request a Demo']].map(([k, l]) => (
+            {[['project', 'Start Your Project'], ['demo', 'Request a Demo']].map(([k, l]) => (
               <button
                 key={k}
                 role="tab"
@@ -85,7 +85,7 @@ export default function Contact({ intro }) {
             ))}
           </div>
           {mode === 'project' ? (
-            <ContactForm key={`p-${serviceTitle}-${industry}`} defaultService={serviceTitle} defaultIndustry={industry} submitLabel="Send Enquiry" />
+            <ContactForm key={`p-${serviceTitle}-${industry}`} defaultService={serviceTitle} defaultIndustry={industry} submitLabel="Start Your Project" />
           ) : (
             <ContactForm key="demo" variant="demo" />
           )}

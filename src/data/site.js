@@ -11,9 +11,9 @@ export const site = {
   tagline: "We Build What's Next.",
   subTagline: 'Technology. Innovation. Possibilities.',
   closingLine: 'Build the future. Build with Nexus.',
-  message: "We don't just build dashboards. We build systems that help plants run better.",
+  message: "We don't just build software. We build solutions that move businesses forward.",
   description:
-    'NexEdge Systems builds industrial automation dashboards, process monitoring, business intelligence and predictive maintenance systems for power plants, metals and manufacturing companies.',
+    'NexEdge Systems is a technology and software development company helping businesses innovate, automate and grow through custom software, CRM systems, automation, integrations and data analytics.',
 
   // Production domain (also used for canonical URLs and sitemap.xml)
   url: 'https://www.nexus-tech.co.in',

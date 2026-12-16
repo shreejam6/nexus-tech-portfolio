@@ -1,5 +1,4 @@
 import {
-  Activity, BrainCircuit, ChartLine, Cpu, Database, Factory, Fan, Flame, FlaskConical, Gauge, Thermometer, Wrench, Zap,
   AppWindow, ArrowUpRight, BellRing, Bot, Briefcase, Building2, Cable, CalendarCheck, ChartColumnBig, ChartPie, CodeXml, Compass,
   Contact, Eye, Globe, GraduationCap, Handshake, Heart, House, Inbox, Kanban, Layers, LayoutDashboard, Lightbulb,
   ListChecks, MessagesSquare, Network, Package, PenTool, Puzzle, Repeat, Rocket, Scale, Share2, ShieldCheck, ShoppingBag,
@@ -11,7 +10,6 @@ import {
  * stays serialisable and CMS-friendly. Add new icons here when needed.
  */
 const registry = {
-  Activity, BrainCircuit, ChartLine, Cpu, Database, Factory, Fan, Flame, FlaskConical, Gauge, Thermometer, Wrench, Zap,
   AppWindow, ArrowUpRight, BellRing, Bot, Briefcase, Building2, Cable, CalendarCheck, ChartColumnBig, ChartPie, CodeXml, Compass,
   Contact, Eye, Globe, GraduationCap, Handshake, Heart, House, Inbox, Kanban, Layers, LayoutDashboard, Lightbulb,
   ListChecks, MessagesSquare, Network, Package, PenTool, Puzzle, Repeat, Rocket, Scale, Share2, ShieldCheck, ShoppingBag,

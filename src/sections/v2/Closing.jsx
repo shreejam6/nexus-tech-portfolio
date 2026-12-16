@@ -31,7 +31,7 @@ function BigCTA() {
       </div>
       <Reveal className="mx-auto mt-12 max-w-xl">
         <p className="text-[1.05rem] leading-relaxed text-slate-300">
-          Tell us about your plant, the equipment and the problem you want to solve. We&apos;ll come back with a clear next step.
+          Tell us a little about your business and what you need. We&apos;ll come back with a clear next step.
         </p>
       </Reveal>
       <span id="contact-form" className="block scroll-mt-28" aria-hidden="true" />

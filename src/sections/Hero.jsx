@@ -4,7 +4,7 @@ import Button from '../components/Button'
 import NexusVisual from '../components/visuals/NexusVisual'
 
 const ease = [0.16, 1, 0.3, 1]
-const strip = ['Industrial Automation Dashboards', 'Process Monitoring', 'Business Intelligence', 'Predictive Maintenance', 'Recommendation Systems', 'Boiler & Turbine Performance', 'Soft Sensors', 'Plant Historian Analytics']
+const strip = ['Custom Software', 'CRM Systems', 'Business Automation', 'API Integrations', 'Data & BI', 'Web & Mobile Apps', 'UI/UX Design', 'Dashboards & Reporting']
 
 /** One headline line that slides up from behind a mask. */
 function Line({ children, delay }) {
@@ -56,7 +56,7 @@ export default function Hero() {
               <span className="fx-ping absolute inline-flex h-full w-full rounded-full bg-lime/70" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
             </span>
-            Industrial Analytics &amp; Automation
+            Technology &amp; Software Development
           </motion.p>
 
           <h1 className="mt-8 text-[2.9rem] leading-[0.98] font-extrabold tracking-[-0.035em] sm:text-7xl lg:text-[5.4rem]">
@@ -70,20 +70,20 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease }}
             className="mt-7 font-display text-xl font-semibold text-slate-100 sm:text-2xl"
           >
-            Turning plant data into better decisions.
+            Turning Ideas Into Powerful Digital Solutions.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease }}
             className="mt-4 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg"
           >
-            Automation dashboards, process monitoring, business intelligence and predictive maintenance for power plants, metals and manufacturing.
+            We help businesses innovate, automate and grow through custom software development, intelligent systems and technology solutions.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.65, ease }}
             className="mt-10 flex flex-col gap-3 sm:flex-row"
           >
-            <Button to="/#contact" size="lg" arrow>Discuss Your Plant</Button>
-            <Button to="/#dashboards" size="lg" variant="outlineDark">See Demo Dashboards</Button>
+            <Button to="/#contact" size="lg" arrow>Let&apos;s Discuss Your Project</Button>
+            <Button to="/#services" size="lg" variant="outlineDark">Explore Our Services</Button>
           </motion.div>
         </motion.div>
 

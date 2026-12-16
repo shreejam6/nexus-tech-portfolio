@@ -28,7 +28,7 @@ export function organizationSchema() {
       addressRegion: 'Maharashtra',
       addressCountry: 'IN',
     },
-    areaServed: { '@type': 'Country', name: 'India' },
+    areaServed: { '@type': 'City', name: 'Pune' },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
@@ -45,7 +45,7 @@ export function organizationSchema() {
     })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Industrial analytics services',
+      name: 'Software development services',
       itemListElement: servicePages.map((p) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: p.name, url: `${site.url}${p.path}` },
@@ -64,7 +64,7 @@ export function servicePageSchema(page) {
       serviceType: page.name,
       description: page.description,
       url,
-      areaServed: { '@type': 'Country', name: 'India' },
+      areaServed: { '@type': 'City', name: 'Pune' },
       provider: {
         '@type': 'ProfessionalService',
         '@id': ORG_ID,
@@ -104,7 +104,7 @@ export function projectVideoSchemas() {
       return {
         '@context': 'https://schema.org',
         '@type': 'VideoObject',
-        name: `${p.title} — case study walkthrough by ${site.name} (sample data)`,
+        name: `${p.title} — demo by ${site.name}`,
         description: p.summary,
         thumbnailUrl: `${site.url}${p.video.poster}`,
         contentUrl: `${site.url}${p.video.src}`,

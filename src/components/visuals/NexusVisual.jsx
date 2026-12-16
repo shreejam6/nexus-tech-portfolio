@@ -9,12 +9,12 @@ import Icon from '../icons/Icon'
  */
 const HUB = { x: 50, y: 50 }
 const nodes = [
-  { id: 'crm', label: 'Plant Data', icon: 'Database', x: 20, y: 20, c: [30, 40] },
-  { id: 'auto', label: 'Automation', icon: 'Gauge', x: 80, y: 16, c: [66, 30] },
-  { id: 'api', label: 'Monitoring', icon: 'Activity', x: 92, y: 56, c: [74, 50] },
-  { id: 'data', label: 'BI', icon: 'ChartColumnBig', x: 74, y: 88, c: [66, 70] },
-  { id: 'web', label: 'Predictive', icon: 'BrainCircuit', x: 22, y: 84, c: [34, 66] },
-  { id: 'soft', label: 'Equipment', icon: 'Factory', x: 7, y: 51, c: [26, 52] },
+  { id: 'crm', label: 'CRM', icon: 'UsersRound', x: 20, y: 20, c: [30, 40] },
+  { id: 'auto', label: 'Automation', icon: 'Workflow', x: 80, y: 16, c: [66, 30] },
+  { id: 'api', label: 'APIs', icon: 'Cable', x: 92, y: 56, c: [74, 50] },
+  { id: 'data', label: 'Analytics', icon: 'ChartColumnBig', x: 74, y: 88, c: [66, 70] },
+  { id: 'web', label: 'Web & Mobile', icon: 'AppWindow', x: 22, y: 84, c: [34, 66] },
+  { id: 'soft', label: 'Software', icon: 'CodeXml', x: 7, y: 51, c: [26, 52] },
 ]
 const links = [['crm', 'auto'], ['api', 'data'], ['web', 'soft'], ['soft', 'crm']]
 const byId = Object.fromEntries(nodes.map((n) => [n.id, n]))

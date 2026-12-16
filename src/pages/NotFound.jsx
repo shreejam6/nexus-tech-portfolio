@@ -4,9 +4,9 @@ import { useSEO } from '../hooks/useSEO'
 
 const links = [
   { label: 'Services', to: '/#services' },
-  { label: 'Industries', to: '/#solutions' },
-  { label: 'Case studies', to: '/#portfolio' },
-  { label: 'Dashboards', to: '/#dashboards' },
+  { label: 'Solutions', to: '/#solutions' },
+  { label: 'NEXCRM', to: '/#products' },
+  { label: 'Portfolio', to: '/#portfolio' },
   { label: 'Contact', to: '/#contact' },
 ]
 

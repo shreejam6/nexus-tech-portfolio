@@ -1,28 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "redirects": [
-    {
-      "source": "/services/data-analytics",
-      "destination": "/services/business-intelligence-dashboards",
-      "permanent": false
-    },
-    {
-      "source": "/services/dashboard-development",
-      "destination": "/services/business-intelligence-dashboards",
-      "permanent": false
-    },
-    {
-      "source": "/services/business-process-automation",
-      "destination": "/services/industrial-automation-dashboards",
-      "permanent": false
-    },
-    {
-      "source": "/services/:slug(custom-software-development|crm-development|website-development|web-application-development|mobile-application-development|api-integrations|ui-ux-design|shopify-development|meta-integrations|chatbot-development)",
-      "destination": "/",
-      "permanent": false
-    }
-  ],
   "rewrites": [
     {
       "source": "/(.*)",
