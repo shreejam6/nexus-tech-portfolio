@@ -16,7 +16,7 @@ export const site = {
     'NexEdge Systems is a technology and software development company helping businesses innovate, automate and grow through custom software, CRM systems, automation, integrations and data analytics.',
 
   // Production domain (also used for canonical URLs and sitemap.xml)
-  url: 'https://www.nexus-tech.co.in',
+  url: 'https://nexustech-tau.vercel.app',
 
   contact: {
     email: 'admin@nexus-tech.co.in',

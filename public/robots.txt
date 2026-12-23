@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.nexus-tech.co.in/sitemap.xml
+Sitemap: https://nexustech-tau.vercel.app/sitemap.xml

@@ -26,7 +26,7 @@ Then run:
 npm run build
 ```
 
-The domain `https://www.nexus-tech.co.in` is already set for canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt`.
+The address `https://nexustech-tau.vercel.app` is set (nexus-tech.co.in now serves the industrial site from the NexEdge-Systems repo) for canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt`.
 
 ---
 
