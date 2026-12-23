@@ -130,6 +130,24 @@ export const projects = [
     results: [],
   },
   {
+    slug: 'clinic-booking-website',
+    title: 'Clinic Booking Website & Dashboard',
+    type: 'concept',
+    category: 'Website Development',
+    industry: 'Healthcare & Clinics',
+    visual: 'website',
+    video: { src: '/work/clinic-booking-demo.mp4', poster: '/work/clinic-booking-poster.jpg', duration: '0:37', uploaded: '2026-12-23' },
+    summary: 'A demo website for clinics where patients book online in about a minute, and the clinic confirms with one click from its own dashboard.',
+    overview:
+      'A concept demo showing how a clinic can take appointments online, day or night. Patients choose a doctor, pick a day and time, add their details and confirm. The booking appears on the clinic’s dashboard by itself, the team confirms or declines it with one click, and the patient gets an email with the date, time and doctor. The clinic, patients and figures in the video are made up.',
+    challenge:
+      'Clinics often take appointments by phone during working hours. Calls get missed, slots are double-booked and nobody has one clear view of the day across all the doctors.',
+    solution:
+      'A clinic website with step-by-step booking, and a dashboard with new bookings as they arrive, one-click confirm or decline (a declined slot opens up again), a calendar for all doctors, each patient’s visits together with search by name, mobile or email, and analytics for revenue, visits and the busiest times.',
+    technologies: ['Clinic website', 'Online booking', 'Admin dashboard', 'Email confirmations', 'Analytics'],
+    results: [],
+  },
+  {
     slug: 'nexedge-systems-corporate-website',
     title: 'NexEdge Systems Corporate Website',
     type: 'internal',

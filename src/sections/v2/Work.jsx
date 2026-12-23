@@ -17,7 +17,7 @@ function ProjectTile({ project, onOpen, className = '', tall = false }) {
       type="button"
       onClick={() => onOpen(project)}
       aria-haspopup="dialog"
-      className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-3xl border border-white/10 bg-night p-6 text-left ${tall ? 'min-h-[420px]' : 'min-h-[260px]'} ${className}`}
+      className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-3xl border border-white/10 bg-night p-6 text-left ${tall ? 'min-h-[420px]' : 'min-h-[300px] lg:min-h-[260px]'} ${className}`}
     >
       <img src={project.video.poster} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
       <span className="absolute inset-0 -z-10 bg-gradient-to-t from-night from-30% via-night/80 via-55% to-night/5" aria-hidden="true" />
@@ -71,8 +71,10 @@ export default function Work() {
           <Reveal delay={0.16}><ProjectTile project={get('oam-billing-software')} onOpen={setOpen} className="h-full" /></Reveal>
 
           <Reveal><ProjectTile project={get('house-of-mandala-art-website')} onOpen={setOpen} className="h-full" /></Reveal>
-          <Reveal delay={0.08}><ProjectTile project={get('dialed-by-kush-website')} onOpen={setOpen} className="h-full" /></Reveal>
-          <Reveal delay={0.16} className="flex flex-col items-center justify-center gap-5 rounded-3xl border border-dashed border-white/20 p-7 text-center">
+          <Reveal delay={0.08} className="lg:col-span-2"><ProjectTile project={get('dialed-by-kush-website')} onOpen={setOpen} className="h-full" /></Reveal>
+
+          <Reveal className="lg:col-span-2"><ProjectTile project={get('clinic-booking-website')} onOpen={setOpen} className="h-full" /></Reveal>
+          <Reveal delay={0.16} className="md:col-span-2 lg:col-span-1 flex flex-col items-center justify-center gap-5 rounded-3xl border border-dashed border-white/20 p-7 text-center">
             <SpinBadge to="/#contact" text="YOUR PROJECT NEXT" repeat={2} size={120} tone="mint" label="Start your project" />
             <p className="font-display text-lg font-bold text-white">Your project could be next.</p>
           </Reveal>
